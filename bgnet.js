@@ -53,6 +53,10 @@
       ctx.globalAlpha = Math.sin(u.t * Math.PI) * mix(.35, .9, boost) * col.a * 1.6;
       ctx.beginPath(); ctx.arc(u.a.x + (u.b.x - u.a.x) * u.t, u.a.y + (u.b.y - u.a.y) * u.t, 2.2, 0, 6.283); ctx.fill();
     }
+    if (boost > .05) {   /* glow halo around each dot while running */
+      ctx.fillStyle = col.run;
+      for (i = 0; i < nodes.length; i++) { ctx.globalAlpha = .16 * boost * col.a; ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].r * 4.5, 0, 6.283); ctx.fill(); ctx.globalAlpha = .08 * boost * col.a; ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].r * 8, 0, 6.283); ctx.fill(); }
+    }
     ctx.fillStyle = lc; ctx.globalAlpha = dotA;
     for (i = 0; i < nodes.length; i++) { ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].r, 0, 6.283); ctx.fill(); }
     ctx.globalAlpha = 1;

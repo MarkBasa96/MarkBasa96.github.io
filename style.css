@@ -1790,3 +1790,12 @@ html.running .node.lit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 
 /* Raphael's closing beat */
 .rc-beat { display: inline-block; min-width: 1.4em; letter-spacing: .08em; }
 .rc-payoff { color: color-mix(in srgb, var(--rc-a) 55%, var(--rc-text)); }
+
+/* Run this page: every node glows (Joe 2026-12-07) */
+html.running .tabpanel.on .node { border-color: color-mix(in srgb, var(--rc-a) 45%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rc-a) 25%, transparent), 0 0 22px color-mix(in srgb, var(--rc-a) 20%, transparent); animation: run-glow 2.4s ease-in-out infinite; transition: box-shadow .4s, border-color .4s; }
+html.running .tabpanel.on .node.done { border-color: color-mix(in srgb, var(--rc-a) 65%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rc-a) 40%, transparent), 0 0 26px color-mix(in srgb, var(--rc-a) 30%, transparent); animation: none; }
+html.running .tabpanel.on .node.lit { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 40px color-mix(in srgb, var(--rc-a) 45%, transparent), 0 0 70px color-mix(in srgb, var(--accent) 18%, transparent); animation: none; }
+html.running .tabpanel.on .io::before, html.running .tabpanel.on .io::after { box-shadow: 0 0 8px var(--rc-a); border-color: var(--rc-a); }
+html.run-paused .tabpanel.on .node { animation-play-state: paused; }
+@keyframes run-glow { 50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--rc-a) 40%, transparent), 0 0 32px color-mix(in srgb, var(--rc-a) 32%, transparent); } }
+@media (prefers-reduced-motion: reduce) { html.running .tabpanel.on .node { animation: none; } }
