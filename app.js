@@ -2179,7 +2179,7 @@
       { g: 'Actions', label: 'Play cat game', icon: 'cat', run: function () { if (window.CatGame) window.CatGame.open(); } },
       { g: 'Pages', label: 'Home', icon: 'home', run: function () { jump('home'); } },
       { g: 'Pages', label: 'Experience', icon: 'briefcase', run: function () { jump('experience'); } },
-      { g: 'Pages', label: 'Work', icon: 'grid', run: function () { jump('work'); } },
+      { g: 'Pages', label: 'Projects', icon: 'grid', run: function () { jump('work'); } },
       { g: 'Pages', label: 'How I work', icon: 'route', run: function () { jump('how'); } },
       { g: 'Pages', label: 'Toolbox', icon: 'spark', run: function () { jump('toolbox'); } },
       { g: 'Pages', label: 'Pricing', icon: 'wallet', run: function () { jump('pricing'); } },

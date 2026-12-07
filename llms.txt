@@ -38,4 +38,4 @@ Every job goes through the same five steps: map the process, build the smallest 
 
 ## Site
 - Home: https://markbasa96.github.io/
-- Sections (tabs): Home, Experience, Work, How I work, Toolbox, Résumé (PDF), Pricing, Contact, FAQ. Off the clock: My AI team, Second brain, Cat game
+- Sections (tabs): Home, Experience, Projects, How I work, Toolbox, Résumé (PDF), Pricing, Contact, FAQ. Off the clock: My AI team, Second brain, Cat game

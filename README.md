@@ -8,15 +8,15 @@ My portfolio, résumé, pricing and contact page in one, set up for hiring me as
 |---|---|
 | ![Home, light theme](docs/screenshots/home-desktop-light.png) | ![Home, dark theme](docs/screenshots/home-desktop-dark.png) |
 
-| Pricing | Work | Team (phone) | Home (phone) |
+| Pricing | Projects | Team (phone) | Home (phone) |
 |---|---|---|---|
-| ![Pricing tab: monthly support, automation builds, hourly and care plan](docs/screenshots/pricing-desktop-light.png) | ![Work tab, dark theme](docs/screenshots/work-desktop-dark.png) | ![Team tab on a phone: the pixel agents sit, read, walk and play under Joe's photo](docs/screenshots/team-phone-light.png) | ![Home on a phone](docs/screenshots/home-phone-light.png) |
+| ![Pricing tab: monthly support, automation builds, hourly and care plan](docs/screenshots/pricing-desktop-light.png) | ![Projects tab, dark theme](docs/screenshots/work-desktop-dark.png) | ![Team tab on a phone: the pixel agents sit, read, walk and play under Joe's photo](docs/screenshots/team-phone-light.png) | ![Home on a phone](docs/screenshots/home-phone-light.png) |
 
 ## What is on it
 
 - **Home**: my role first, then three numbers you can check against my timeline, Résumé and Book a call. Below that, a case study (the priority email workflow, 20 → 2–3 minutes), a "Work with me" block (hours, time zone, start date), what I can do for you, and my live apps.
 - **Pricing**: introductory 2026 rates in three groups (monthly support, fixed-price automation builds, hourly and a care plan), plus payment terms.
-- **Work**: live projects with details, filters, and a private "in the lab" list.
+- **Projects**: live projects with details, filters, and a private "in the lab" list.
 - **How I work**: the five steps every job goes through, drawn as a small workflow.
 - **Second brain**: a 3D graph of the note titles in my Obsidian vault (titles only).
 - **Experience** (second in the menu), **Toolbox** (every tool as a ball you can throw), and **Contact** with an FAQ.
