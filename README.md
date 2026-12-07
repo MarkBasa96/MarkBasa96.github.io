@@ -20,7 +20,7 @@ My own portfolio, résumé and contact page in one. It is built like a workflow 
 - **Second brain**: a 3D graph of the note titles in my Obsidian vault (titles only).
 - **Experience**, **Toolbox** (every tool as a ball you can throw), and **Contact** with an FAQ.
 - **Team**: my AI agents as living pixel characters. They walk, read, nap, play cards and catch, show off their signature moves, and sometimes walk up to whisper to my photo, which watches them and reacts. Drag one to carry it; let go and it drops with a pixel dust puff. Tap one to see what it does. During a Run they line up as an org chart.
-- **Mind Miners Imposters** and my other live apps, as cards and app icons.
+- **MindMiners** and my other live apps, as cards and app icons.
 - **Book a call** opens my Google Calendar booking page.
 - A portrait that follows your cursor, a light switch that puts me to sleep, a pixel cat called Demi, and a small cat game.
 - Light and dark theme, phone layout with a menu drawer and pull to refresh, keyboard search (`Ctrl K`), soft click and hover sounds with a mute button. Reduced-motion settings are respected.
