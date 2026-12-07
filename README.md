@@ -14,7 +14,7 @@ My portfolio, résumé, pricing and contact page in one, set up for hiring me as
 
 ## What is on it
 
-- **Home**: my name, role and availability first, then three numbers you can check against my timeline, Résumé and Book a call. Below that, a case study (the priority email workflow, 20 → 2–3 minutes), a "Work with me" block (hours, time zone, start date), what I can do for you, and my live apps.
+- **Home**: my role first, then three numbers you can check against my timeline, Résumé and Book a call. Below that, a case study (the priority email workflow, 20 → 2–3 minutes), a "Work with me" block (hours, time zone, start date), what I can do for you, and my live apps.
 - **Pricing**: introductory 2026 rates in three groups (monthly support, fixed-price automation builds, hourly and a care plan), plus payment terms.
 - **Work**: live projects with details, filters, and a private "in the lab" list.
 - **How I work**: the five steps every job goes through, drawn as a small workflow.

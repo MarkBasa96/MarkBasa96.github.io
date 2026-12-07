@@ -1654,3 +1654,7 @@ html.nav-open body, html.modal-lock body { min-height: 100vh; min-height: 100dvh
 @media (min-width: 960px) { .tl-label { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 12px 4px; } }
 .side-copy.honest { margin-top: 4px; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
 @media (min-width: 480px) { .face .photo-note { position: absolute; left: 0; right: 0; top: calc(100% + 34px); margin: 0; } }
+/* Joe 2026-12-07: no visible name, no availability pill, no cat or caption by the photo */
+
+.hero-id { gap: 0; }
+@media (min-width: 880px) { .hero-role { font-size: 1.0625rem; color: var(--muted); } }
