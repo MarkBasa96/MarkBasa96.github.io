@@ -94,7 +94,15 @@
       var L = first ? script(n) : ['Nice try :) I’m still saving my tokens for Joe’s clients.'];
       return L.reduce(function (p, html) { return p.then(function () { return say(html, 2900); }); }, Promise.resolve());
     }).then(function () {
-      fast = false; return say(first ? 'As for your question… I’d rather not spend tokens guessing when Joe can answer it properly himself. He’s one click away.' : 'Joe can answer that one himself. He’s one click away.', 900, true);
+      fast = false;
+      if (!first) return say('Joe can answer that one himself. He’s one click away.', 900, true);
+      /* the beat: 'As for your question' … dots one by one … pause … the payoff */
+      return say('As for your question<span class="rc-beat"></span>', 500, true).then(function () {
+        var beat = line.querySelector('.rc-beat');
+        return [0, 1, 2].reduce(function (p) { return p.then(function () { beat.textContent += '.'; return wait(520); }); }, Promise.resolve());
+      }).then(function () { return wait(900); }).then(function () {
+        return say('<span class="rc-payoff">I’d rather not spend tokens guessing when Joe can answer it properly himself.</span> He’s one click away.', 900, true);
+      });
     }).then(function () { show(skip, false); show(end, true); var b = end.querySelector('.btn'); if (b) b.focus({ preventScroll: true }); })
       .catch(function () { clearInterval(tick); });
   }

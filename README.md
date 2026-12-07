@@ -25,6 +25,7 @@ My portfolio, résumé, pricing and contact page in one, set up for hiring me as
 - **MindMiners** and my other live apps, as cards and app icons.
 - **Book a call** opens my Google Calendar booking page.
 - **Ask Raphael** (sidebar, the floating button on phones, or `Alt R`): a pretend AI assistant with no API behind it. The page blurs over a drifting node network, Raphael (an original anime portrait inside a glowing core) "thinks", then shows one line at a time what your browser already shares (rough location, IP, provider, local time, device), and finally keeps her tokens and points you to Book a call, Pricing and the FAQ. Skip jumps to the end. Nothing is stored; the only outside call is one IP lookup (ipwho.is, then ipapi.co) after you ask.
+- **A living background**: faint nodes and wires drift behind every page. Press **Run this page** and the network lights up blue, packets run along the wires, and the Run button carries a small glowing core.
 - **One screen, no scrolling** on Toolbox, My AI team, Second brain, Pricing, Contact and FAQ, on phones and laptops.
 - A portrait that follows your cursor, a light switch that puts me to sleep, a pixel cat called Demi, and a small cat game.
 - Light and dark theme, phone layout with a menu drawer and pull to refresh, keyboard search (`Ctrl K`), soft click and hover sounds (off until you turn them on). Reduced-motion settings are respected.
@@ -40,6 +41,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no package manager.
 | `app.js` | Rendering, tabs, workflow runner, face, the living Team tab, cat, sounds, search |
 | `brain.js` | The 3D second-brain graph (three.js, loaded from `assets/brain/`) |
 | `game.js` | The cat mini game |
+| `bgnet.js` | The drifting node-network background, brighter while Run this page plays |
 | `raphael.js` | Raphael: full-screen pretend assistant, node-network background, one-line-at-a-time reveal |
 | `data/projects.json` | Every project card |
 | `data/profile.json` | Name, text, stats, experience, toolbox, team |
