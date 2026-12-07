@@ -1891,3 +1891,12 @@ html.o3-on, html.o3-on body { overflow: hidden; }
 .o3-go { width: 100%; padding: 12px; border-radius: 8px; border: 3px solid #1b1606; background: #ffd36b; color: #1b1606; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #8a6414; }
 .o3-go:focus-visible, .o3-x:focus-visible, .o3-act:focus-visible { outline: 3px solid #5fb6ff; outline-offset: 2px; }
 @media (max-width: 719px) { .o3-dlg { gap: 10px; padding: 12px; bottom: max(12px, env(safe-area-inset-bottom)); } .o3-face { width: 46px; height: 66px; } .o3-dtext { font-size: 14px; } .o3-choices button { font-size: 12.5px; } .o3-prompt { font-size: 12px; top: calc(50% + 26px); } }
+.o3-snd { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 3; padding: 8px 12px; border-radius: 8px; border: 2px solid #ffd36b; background: rgb(20 24 42 / .85); color: #ffd36b; font-size: 12px; cursor: pointer; }
+.o3-snd.off { border-color: #6b7280; color: #9aa4ab; }
+.o3-snd:focus-visible { outline: 3px solid #5fb6ff; outline-offset: 2px; }
+.o3-dbody { position: relative; }
+.o3-dlg { cursor: pointer; }
+.o3-more { position: absolute; right: 2px; bottom: -4px; color: #ffd36b; font-size: 13px; animation: o3-more .8s ease-in-out infinite alternate; }
+.o3-more[hidden] { display: none; }
+@keyframes o3-more { to { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .o3-more { animation: none; } }
