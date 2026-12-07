@@ -1756,3 +1756,14 @@ html.rc-open { overflow: hidden; }
   .rc-core, .rc-core::before, .rc-core::after, .rc-shimmer, .rc-stage { animation: none; }
   .rc-line { transition: opacity .2s; }
 }
+
+/* ================= spacing pass (2026-12-07) ================= */
+/* section titles all sit on the left now that the menu order changed (the old zig-zag broke) */
+#work .snode, #experience .snode, #break .snode { margin-left: 0; }
+/* Home: case study and Work with me end on the same line */
+@media (min-width: 960px) { .proof { align-items: stretch; } .terms-node { display: flex; flex-direction: column; } .terms-cta { margin-top: auto; } }
+/* phones: the two Work with me buttons share the row evenly */
+@media (max-width: 719px) { .terms-cta .btn { flex: 1 1 0; justify-content: center; } }
+
+/* Raphael button on the web: lower right, a little above the corner */
+@media (min-width: 720px) { .rc-fab { display: inline-flex; bottom: calc(40px + env(safe-area-inset-bottom, 0px)); right: max(28px, env(safe-area-inset-right, 0px)); } }
