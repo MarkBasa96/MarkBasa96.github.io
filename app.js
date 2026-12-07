@@ -604,7 +604,7 @@
     var lbl = $('span', btn), go = function () { try { window.Office3D.open(btn); } catch (e) { lbl.textContent = 'Needs WebGL, sorry'; } };
     if (window.Office3D) { go(); return; }
     if (btn.disabled) return; btn.disabled = true; lbl.textContent = 'Loading…';
-    (window.THREE ? Promise.resolve() : loadJS('assets/brain/three.min.js')).then(function () { return loadJS('office3d.js?v=202612080520'); })
+    (window.THREE ? Promise.resolve() : loadJS('assets/brain/three.min.js')).then(function () { return loadJS('office3d.js?v=202612080720'); })
       .then(function () { btn.disabled = false; lbl.textContent = 'Enter the office'; go(); })
       .catch(function () { btn.disabled = false; lbl.textContent = 'Couldn’t load, try again'; });
   }

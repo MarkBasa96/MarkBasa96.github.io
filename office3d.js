@@ -55,6 +55,19 @@
     TX.wKitchen = wall([196, 222, 204], [80, 96, 88], null, function (g) { for (var y = 24; y < 56; y += 6) px(g, 0, y, 32, 1, [168, 196, 178]); for (var y2 = 24; y2 < 56; y2 += 6) for (var x = (y2 % 12 ? 0 : 4); x < 32; x += 8) px(g, x, y2, 1, 6, [168, 196, 178]); });
     TX.wNavy = wall([36, 48, 80], [20, 26, 44], [80, 150, 220], function (g) { for (var x = 0; x < 32; x += 16) px(g, x, 0, 1, 56, [52, 70, 112]); px(g, 0, 40, 32, 1, [70, 140, 210]); });
     TX.wConcrete = wall([62, 66, 74], [30, 32, 38], null, function (g) { for (var i = 0; i < 6; i++) px(g, Math.floor(rnd() * 30), Math.floor(rnd() * 50), 2, 1, [48, 52, 58]); px(g, 0, 28, 32, 1, [52, 56, 62]); });
+    function woodTex(a, b, seam) { return canvasTex(32, 32, function (g) { for (var r = 0; r < 4; r++) { var base = r % 2 ? a : b; for (var y = r * 8; y < r * 8 + 8; y++) for (var x = 0; x < 32; x++) px(g, x, y, 1, 1, rgb(base, 1 + (rnd() - .5) * .12 + (y % 8 === 7 ? -.35 : 0))); px(g, (r * 13) % 32, r * 8, 1, 8, seam); } }); }
+    TX.woodDark = woodTex([74, 54, 42], [66, 48, 37], [40, 28, 22]);
+    TX.woodGold = woodTex([196, 140, 74], [184, 130, 68], [120, 82, 40]);
+    TX.carpetDark = canvasTex(32, 32, function (g, w, h) { speckle(g, w, h, [34, 32, 40], .16); });
+    TX.carpetBlue = canvasTex(32, 32, function (g, w, h) { speckle(g, w, h, [92, 140, 196], .12); for (var i = 0; i < 32; i += 16) px(g, i, 0, 1, 32, [80, 124, 178]); });
+    TX.rubber = canvasTex(32, 32, function (g, w, h) { speckle(g, w, h, [36, 38, 42], .1); for (var i = 0; i < 40; i++) px(g, Math.floor(rnd() * 32), Math.floor(rnd() * 32), 1, 1, ['#e0503c', '#5fb6ff', '#ffd36b'][i % 3]); });
+    TX.wGrey = wall([206, 210, 214], [70, 74, 80], [240, 240, 240], function (g) { px(g, 0, 40, 32, 1, [186, 190, 196]); });
+    TX.wWarm = wall([216, 202, 160], [96, 62, 40], [150, 110, 70], function (g) { for (var x = 0; x < 32; x += 8) px(g, x, 2, 3, 38, [96, 126, 88]); px(g, 0, 40, 32, 3, [110, 76, 50]); });
+    TX.wDark = wall([40, 38, 48], [20, 18, 24], null, function (g) { for (var y = 4; y < 52; y += 8) for (var x = (y % 16 ? 0 : 4); x < 32; x += 8) px(g, x, y, 7, 7, [52, 50, 62]); });
+    TX.wOrange = wall([240, 196, 140], [150, 96, 40], [214, 170, 60], function (g) { px(g, 0, 38, 32, 2, [214, 170, 60]); });
+    TX.wPink = wall([244, 222, 222], [196, 160, 120], [214, 180, 110], function (g) { px(g, 0, 38, 32, 1, [214, 180, 110]); });
+    TX.wSky = wall([196, 222, 244], [70, 100, 150], [255, 255, 255], function (g) { for (var i = 0; i < 5; i++) px(g, Math.floor(rnd() * 26), 6 + Math.floor(rnd() * 26), 6, 2, [226, 238, 250]); });
+    TX.wGym = wall([232, 232, 228], [60, 60, 64], null, function (g) { px(g, 0, 30, 32, 4, [240, 120, 40]); px(g, 0, 35, 32, 1, [40, 40, 44]); });
     TX.wLab = wall([228, 232, 234], [120, 140, 150], [180, 200, 210], function (g) { px(g, 0, 36, 32, 2, [120, 200, 190]); });
   }
   function textTex(w, h, bg, lines) {   /* small text signs: [text, color, px size, y] */
@@ -88,12 +101,14 @@
   var GW = 21, GH = 58, WALL_H = 3, grid = [];
   var REG = {   /* floor, wall, ceiling, tint */
     hall: ['carpet', 'wHall', 'ceil', [1, 1, 1]], lobby: ['wood', 'wLobby', 'ceil', [1, .97, .92]], kitchen: ['checker', 'wKitchen', 'ceil', [1, 1, .97]],
-    jarvis: ['navyFloor', 'wNavy', 'ceilDark', [.85, .92, 1.1]], kenshin: ['metal', 'wConcrete', 'ceilDark', [.8, .9, .82]], senku: ['tileW', 'wLab', 'ceil', [1, 1, 1]]
+    jarvis: ['navyFloor', 'wNavy', 'ceilDark', [.85, .92, 1.1]], kenshin: ['metal', 'wConcrete', 'ceilDark', [.8, .9, .82]], senku: ['tileW', 'wLab', 'ceil', [1, 1, 1]],
+    levi: ['woodDark', 'wGrey', 'ceil', [1, 1, 1]], rohan: ['wood', 'wWarm', 'ceil', [1, .95, .88]], kuroko: ['carpetDark', 'wDark', 'ceilDark', [.85, .85, .95]],
+    nami: ['woodGold', 'wOrange', 'ceil', [1, .97, .9]], erina: ['tileW', 'wPink', 'ceil', [1, .98, .98]], raphael: ['carpetBlue', 'wSky', 'ceil', [1, 1, 1]], gym: ['rubber', 'wGym', 'ceil', [1, 1, 1]]
   };
   /* rooms from the lobby end (south) to the kitchen (north). Left side: doors in column 8; right side: column 12. */
   var LEFT = ['jarvis', 'senku', 'levi', 'rohan', 'kuroko'], RIGHT = ['kenshin', 'raphael', 'nami', 'erina', 'gym'];
-  var OPEN = { jarvis: 1, senku: 1, kenshin: 1 };
-  var ROOMNAME = { jarvis: 'Command centre', senku: 'Research lab', kenshin: 'Security den', levi: 'Team lead', rohan: 'Writer’s nook', kuroko: 'Editing bay', raphael: 'Front office', nami: 'Money desk', erina: 'Design studio', gym: 'Opening soon' };
+  var OPEN = { jarvis: 1, senku: 1, kenshin: 1, levi: 1, rohan: 1, kuroko: 1, raphael: 1, nami: 1, erina: 1, gym: 1 };
+  var ROOMNAME = { jarvis: 'Command centre', senku: 'Research lab', kenshin: 'Security den', levi: 'Team lead', rohan: 'Writer’s nook', kuroko: 'Editing bay', raphael: 'Front office', nami: 'Money desk', erina: 'Design studio', gym: 'Open 24/7' };
   var HANGOUT = { levi: 'in the hallway', rohan: 'in the kitchen', kuroko: 'in the kitchen', nami: 'in the kitchen', erina: 'in the kitchen', raphael: 'at the front desk' };
   function C(x, z) { return (x < 0 || z < 0 || x >= GW || z >= GH) ? null : grid[z * GW + x]; }
   function carve(x0, z0, x1, z1, reg) { for (var z = z0; z <= z1; z++) for (var x = x0; x <= x1; x++) grid[z * GW + x] = { solid: false, reg: reg }; }
@@ -122,7 +137,7 @@
     scene.background = new THREE.Color(0x0d1018); scene.fog = new THREE.Fog(0x0d1018, 5, 24);
     scene.add(new THREE.HemisphereLight(0xfff4e0, 0x404058, .95)); scene.add(new THREE.AmbientLight(0xffffff, .35));
     var sun = new THREE.DirectionalLight(0xffffff, .35); sun.position.set(.4, 1, .25); scene.add(sun);
-    buildShell(); buildDoors(); buildLobby(); buildHall(); buildKitchen(); buildJarvis(); buildKenshin(); buildSenku(); buildNPCs();
+    buildShell(); buildDoors(); buildLobby(); buildHall(); buildKitchen(); buildJarvis(); buildKenshin(); buildSenku(); buildLevi(); buildRohan(); buildKuroko(); buildNami(); buildErina(); buildFrontOffice(); buildGym(); buildNPCs();
     built = true;
   }
 
@@ -201,10 +216,13 @@
       else toast(nameOf(d.id) + '’s room is still being built. Find ' + nameOf(d.id) + ' ' + HANGOUT[d.id] + '.');
       return;
     }
-    if (d.open && Math.abs(me.x - d.x) < .7 && Math.abs(me.z - d.z) < .7) return;   /* don't shut it on yourself */
-    d.open = !d.open; Snd.door(d.open);
-    d.target = d.open ? (d.side < 0 ? -Math.PI / 2 : Math.PI / 2) : 0;
+    if (d.open && (Math.abs(me.x - d.x) < .7 && Math.abs(me.z - d.z) < .7 || npcs.some(function (n) { return Math.abs(n.x - d.x) < .8 && Math.abs(n.z - d.z) < .8; }))) return;   /* don't shut it on anyone */
+    openDoor(d, !d.open, 1);
+  }
+  function openDoor(d, open, vol, byTeam) {
+    d.open = open; d.target = open ? (d.side < 0 ? -Math.PI / 2 : Math.PI / 2) : 0; d.byNpc = open && byTeam ? 4 : null;
     if (calm()) d.ang = d.target;
+    if (vol > .03) Snd.door(open, vol);
   }
 
   /* ---------- the lobby: front desk, sign, exit ---------- */
@@ -314,6 +332,153 @@
     plane(4, 2.55, z0 + .03, 2.4, .4, 0, glow(0xffffff, textTex(96, 16, '#2d3436', [['SENKU · RESEARCH LAB', '#5cff9d', 8, 8]])));
   }
 
+  /* ---------- Levi: team-lead office (spotless) ---------- */
+  function wallArt(x, y, z, w, h, rotY, w2, h2, draw) { return plane(x, y, z, w, h, rotY, glow(0xffffff, canvasTex(w2, h2, draw))); }
+  function roomSign(x, z, rotY, text, fg, bg) { plane(x, 2.55, z, 2.6, .44, rotY, glow(0xffffff, textTex(104, 18, bg, [[text, fg, 8, 9]]))); }
+  function buildLevi() {
+    var z0 = roomRows(2)[0], zc = z0 + 3.5;
+    wallArt(4, 1.65, z0 + .02, 3.2, 1.4, 0, 128, 56, function (g) {
+      px(g, 0, 0, 128, 56, '#f4f4f0'); px(g, 0, 0, 128, 2, '#6b7280'); px(g, 0, 54, 128, 2, '#6b7280');
+      g.font = '6px ui-monospace, Menlo, Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      function node(cx, y, t, c) { px(g, cx - 11, y, 22, 8, c); g.fillStyle = '#fff'; g.fillText(t, cx, y + 4); }
+      px(g, 64, 12, 1, 6, '#9aa4ab'); px(g, 40, 18, 49, 1, '#9aa4ab'); px(g, 40, 18, 1, 3, '#9aa4ab'); px(g, 88, 18, 1, 3, '#9aa4ab'); px(g, 40, 29, 1, 5, '#9aa4ab'); px(g, 40, 34, 24, 1, '#9aa4ab'); px(g, 64, 34, 1, 4, '#9aa4ab');
+      px(g, 14, 44, 101, 1, '#9aa4ab'); px(g, 64, 46, 1, 0, '#9aa4ab'); px(g, 64, 38, 1, 6, '#9aa4ab');
+      node(64, 4, 'JOE', '#e0503c'); node(40, 21, 'RAPH', '#2d6cdf'); node(88, 21, 'JARV', '#2d6cdf'); node(64, 30, 'LEVI', '#1d1b24');
+      ['KEN', 'SEN', 'ROH', 'NAM', 'ERI', 'KUR'].forEach(function (t, i) { px(g, 14 + i * 20, 44, 1, 2, '#9aa4ab'); node(14 + i * 20, 46, t, '#4b5563'); });
+    });
+    item(4, z0 + 1.3, function () { return 'Study'; }, function () { return 'the org chart'; }, function () { note('Org chart', 'Joe at the top: nothing ships without him. Raphael and Jarvis under him, Levi under them, six specialists under Levi. One job each. Levi checks it every week.'); }, 1.9);
+    var wood = M('ldesk', function () { return lam(0x3b2a20); });
+    box(2.2, zc, .8, 2.4, .76, 0, wood, true); box(2.2, zc, .86, 2.5, .05, .76, M('ldtop', function () { return lam(0x1f1712); }));
+    [[2.1, zc - .8], [2.1, zc - .5], [2.3, zc + .7]].forEach(function (q) { box(q[0], q[1], .3, .22, .08, .81, M('paper', function () { return lam(0xf4f4f0); })); });
+    cyl(2.95, zc, .25, .5, 0, M('chair', function () { return lam(0x1b1f2a); }));
+    var cab = M('filecab', function () { return lam(0x8a929c, canvasTex(16, 32, function (g) { px(g, 0, 0, 16, 32, '#8a929c'); for (var y = 2; y < 32; y += 10) { px(g, 1, y, 14, 9, '#9aa4ab'); px(g, 6, y + 3, 4, 1, '#4b5563'); } })); });
+    box(5.9, z0 + .4, .6, .6, 1.3, 0, cab, true); box(6.6, z0 + .4, .6, .6, 1.3, 0, cab, true);
+    cyl(1.5, z0 + 6.4, .22, .32, 0, M('bucket', function () { return lam(0x2d6cdf); }), true, 10);
+    var mop = cyl(1.75, z0 + 6.4, .025, 1.4, .05, M('mop', function () { return lam(0xc9a227); }), false, 6); mop.rotation.z = -.2;
+    cyl(5.6, z0 + 6.0, .35, .02, .68, M('teatop', function () { return lam(0x3b2a20); }), false, 12); cyl(5.6, z0 + 6.0, .05, .68, 0, M('dark', function () { return lam(0x333333); }), true, 6);
+    var pot = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), lam(0xf4f4f0)); pot.position.set(5.5, .8, z0 + 6.0); scene.add(pot); cyl(5.75, z0 + 6.05, .04, .06, .7, lam(0xf4f4f0), false, 8);
+    plant(6.6, z0 + 6.5, 1);
+    roomSign(4, z0 + 6.98, Math.PI, 'LEVI · TEAM LEAD', '#1d1b24', '#f4f4f0');
+  }
+  /* ---------- Rohan: writer's nook ---------- */
+  function buildRohan() {
+    var z0 = roomRows(3)[0], zc = z0 + 3.5;
+    var shelf = M('wshelf', function () { return lam(0x6b4a33, canvasTex(16, 32, function (g) { px(g, 0, 0, 16, 32, '#5a3d28'); for (var y = 2; y < 32; y += 6) { for (var x = 1; x < 15; x += 2) px(g, x, y, 2, 4, ['#e94e3c', '#2d6cdf', '#f2c14e', '#7cc35a', '#9b59b6', '#e8e0d0'][Math.floor(rnd() * 6)]); px(g, 0, y + 4, 16, 1, '#3a2418'); } })); });
+    box(1.3, zc, .5, 5, 2.3, 0, shelf, true);
+    box(4, z0 + .6, 2, .8, .76, 0, M('wdesk', function () { return lam(0x7a5236); }), true); box(4, z0 + .6, 2.06, .86, .05, .76, M('wdtop', function () { return lam(0x5a3d28); }));
+    box(4, z0 + .6, .5, .35, .16, .81, M('typew', function () { return lam(0x2b2b30); })); plane(4, 1.08, z0 + .5, .3, .2, 0, lam(0xfffaf0));
+    cyl(4.9, z0 + .6, .12, .02, .81, M('saucer', function () { return lam(0xf4f4f0); }), false, 10);
+    [[4.6, z0 + 1.6], [5.1, z0 + 1.3], [3.2, z0 + 1.8], [5.6, z0 + 2.2]].forEach(function (q) { var b = new THREE.Mesh(new THREE.IcosahedronGeometry(.09, 0), M('crumple', function () { return lam(0xf4f4ee); })); b.position.set(q[0], .09, q[1]); scene.add(b); });
+    item(4, z0 + 1.5, function () { return 'Read'; }, function () { return 'the page in the typewriter'; }, function () { note('Typewriter', 'Draft 9: “I automate the boring parts of your week.” Draft 8 was longer. Nobody talks about draft 8.'); }, 1.8);
+    var arm = M('armch', function () { return lam(0x8a2c2c); });
+    box(5.8, z0 + 5.6, .9, .9, .45, 0, arm, true); box(5.8, z0 + 6.0, .9, .2, .95, 0, arm); box(5.4, z0 + 5.6, .15, .9, .65, 0, arm); box(6.2, z0 + 5.6, .15, .9, .65, 0, arm);
+    cyl(6.6, z0 + 6.5, .03, 1.5, 0, M('dark', function () { return lam(0x333333); }), true, 6); cyl(6.6, z0 + 6.5, .18, .22, 1.45, glow(0xffe7a8), false, 8);
+    box(3.8, zc + .4, 3, 2.2, .01, 0, M('rug', function () { return lam(0x7a2c3c); }));
+    wallArt(3.4, 1.6, z0 + 6.98, 2, 1.2, Math.PI, 64, 40, function (g) {
+      speckle(g, 64, 40, [176, 128, 80], .15); px(g, 0, 0, 64, 2, '#5a3d28'); px(g, 0, 38, 64, 2, '#5a3d28');
+      for (var i = 0; i < 7; i++) { var x = 4 + (i % 4) * 15, y = 5 + Math.floor(i / 4) * 17; px(g, x, y, 12, 9, '#fffaf0'); px(g, x + 2, y + 3, 8, 1, '#9aa4ab'); px(g, x + 2, y + 5, 6, 1, '#9aa4ab'); px(g, x + 5, y, 2, 2, '#e0503c'); }
+    });
+    roomSign(4, z0 + .03, 0, 'ROHAN · WRITER’S NOOK', '#f4ecd8', '#5a3d28');
+  }
+  /* ---------- Kuroko: editing bay ---------- */
+  function buildKuroko() {
+    var z0 = roomRows(4)[0], zc = z0 + 3.5;
+    function timeline() { return canvasTex(64, 40, function (g) {
+      px(g, 0, 0, 64, 40, '#101418'); px(g, 0, 0, 64, 14, '#1c2430'); px(g, 18, 2, 28, 10, '#3b6a8f');
+      var x = 2; while (x < 62) { var w = 4 + Math.floor(rnd() * 10); px(g, x, 17, Math.min(w, 62 - x) - 1, 5, ['#9b59b6', '#2d6cdf', '#e0a040'][Math.floor(rnd() * 3)]); x += w; }
+      for (var i = 2; i < 62; i++) { var hh = 1 + Math.floor(rnd() * 5); px(g, i, 30 - hh, 1, hh * 2, '#4fd08a'); }
+      px(g, 40, 15, 1, 24, '#ff3b30');
+    }); }
+    box(1.8, zc, .8, 2.8, .76, 0, M('kdesk2', function () { return lam(0x1c1c22); }), true); box(1.8, zc, .86, 2.9, .05, .76, M('kdtop2', function () { return lam(0x0e0e12); }));
+    plane(1.03, 1.55, zc - .65, 1.1, .7, Math.PI / 2, glow(0xffffff, timeline())); plane(1.03, 1.55, zc + .65, 1.1, .7, Math.PI / 2, glow(0xffffff, timeline()));
+    box(1.6, zc - 1.3, .25, .25, .4, .81, M('spk', function () { return lam(0x2b2b30); })); box(1.6, zc + 1.3, .25, .25, .4, .81, M('spk', function () { return lam(0x2b2b30); }));
+    cyl(2.75, zc, .25, .5, 0, M('chair', function () { return lam(0x1b1f2a); }));
+    item(2.6, zc, function () { return 'Watch'; }, function () { return 'the edit'; }, function () { note('Edit timeline', 'A 30-second cut. Kuroko marked 14 frames to trim. You can’t see the difference. Viewers would feel it.'); }, 1.9);
+    plane(5, 2.45, z0 + .03, 1.1, .75, 0, lam(0xffffff, canvasTex(16, 12, function (g) { px(g, 0, 0, 16, 12, '#f4f4f0'); px(g, 5, 5, 6, 5, '#e0503c'); px(g, 6, 6, 4, 3, '#f4f4f0'); })));
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(.22, .025, 6, 14), glow(0xff7a1a)); rim.rotation.x = Math.PI / 2; rim.position.set(5, 2.15, z0 + .32); scene.add(rim);
+    var ball = new THREE.Mesh(new THREE.SphereGeometry(.12, 10, 8), lam(0xe0702a)); ball.position.set(5.9, .12, z0 + 1.4); scene.add(ball);
+    var bb = new THREE.Mesh(new THREE.SphereGeometry(.45, 8, 6), lam(0x5fb6ff)); bb.scale.y = .55; bb.position.set(6.2, .25, z0 + 6.0); scene.add(bb); solids.push({ x0: 5.8, x1: 6.6, z0: z0 + 5.6, z1: z0 + 6.4 });
+    wallArt(4, 1.7, z0 + 6.98, .9, 1.25, Math.PI, 24, 34, function (g) { px(g, 0, 0, 24, 34, '#1d1b24'); px(g, 2, 2, 20, 30, '#e0503c'); px(g, 5, 6, 14, 10, '#f4ecd8'); for (var i = 0; i < 5; i++) px(g, 4 + i * 4, 20, 2, 2, '#f4ecd8'); px(g, 4, 26, 16, 2, '#ffd36b'); });
+    roomSign(4, z0 + 6.98, Math.PI, 'KUROKO · EDITING BAY', '#5fb6ff', '#101418');
+  }
+  /* ---------- Nami: money desk ---------- */
+  function tangerine(x, z) {
+    cyl(x, z, .22, .35, 0, M('pot', function () { return lam(0xb5653d); }), true, 8);
+    var leaf = new THREE.Mesh(new THREE.SphereGeometry(.42, 8, 6), M('tleaf', function () { return lam(0x2f7a3a); })); leaf.position.set(x, 1.05, z); scene.add(leaf);
+    cyl(x, z, .04, .6, .35, M('trunk', function () { return lam(0x5a3d28); }), false, 6);
+    for (var i = 0; i < 6; i++) { var o = new THREE.Mesh(new THREE.SphereGeometry(.07, 6, 4), M('tang', function () { return lam(0xff8a1a); })); var a = i * 1.1; o.position.set(x + Math.cos(a) * .36, .9 + (i % 3) * .14, z + Math.sin(a) * .36); scene.add(o); }
+  }
+  function buildNami() {
+    var z0 = roomRows(2)[0], zc = z0 + 3.5;
+    box(19, zc, .8, 2.6, .76, 0, M('ndesk', function () { return lam(0xb07a3a); }), true); box(19, zc, .86, 2.7, .05, .76, M('ndtop', function () { return lam(0x8a5a26); }));
+    box(18.9, zc - .6, .18, .24, .04, .81, M('calc', function () { return lam(0x2b2b30); }));
+    [[19.1, zc + .3], [19.1, zc + .6], [18.85, zc + .45]].forEach(function (q, i) { cyl(q[0], q[1], .06, .05 + i * .04, .81, M('coin', function () { return lam(0xf2c14e); }), false, 8); });
+    box(19.0, zc + 1, .3, .4, .1, .81, M('paper', function () { return lam(0xf4f4f0); }));
+    cyl(18.15, zc, .25, .5, 0, M('chair', function () { return lam(0x1b1f2a); }));
+    box(19.3, z0 + 6.3, .8, .8, 1, 0, M('safe', function () { return lam(0x3a3f48); }), true); cyl(18.89, z0 + 6.3, .12, .04, .55, M('dial', function () { return lam(0xf2c14e); }), false, 12).rotation.z = Math.PI / 2;
+    wallArt(16.5, 1.65, z0 + .02, 2.6, 1.3, 0, 96, 48, function (g) {
+      px(g, 0, 0, 96, 48, '#fffaf0'); px(g, 0, 0, 96, 2, '#b07a3a'); for (var y = 10; y < 44; y += 8) px(g, 8, y, 84, 1, '#e8e0d0');
+      g.fillStyle = '#1d1b24'; g.font = 'bold 7px ui-monospace, Menlo, Consolas, monospace'; g.fillText('SUBSCRIPTIONS', 8, 8);
+      var pts = [[8, 14], [22, 16], [36, 15], [50, 22], [64, 28], [78, 33], [90, 38]];
+      for (var i = 0; i < pts.length - 1; i++) { var a = pts[i], b = pts[i + 1], n = b[0] - a[0]; for (var k = 0; k < n; k++) px(g, a[0] + k, Math.round(a[1] + (b[1] - a[1]) * k / n), 2, 2, '#2fa35a'); }
+      px(g, 86, 40, 6, 2, '#2fa35a');
+    });
+    item(16.5, z0 + 1.3, function () { return 'Read'; }, function () { return 'the spending chart'; }, function () { note('Spending chart', 'Monthly subscriptions: going down. Free trials that turned paid without warning: zero. Nami would like that line to stay at zero.'); }, 1.9);
+    tangerine(13.8, z0 + .6); tangerine(19.3, z0 + .6);
+    roomSign(16.5, z0 + 6.98, Math.PI, 'NAMI · MONEY DESK', '#ffd36b', '#5a3d28');
+  }
+  /* ---------- Erina: design studio ---------- */
+  function buildErina() {
+    var z0 = roomRows(3)[0], zc = z0 + 3.5;
+    wallArt(16.5, 1.7, z0 + .02, 3, 1.3, 0, 96, 42, function (g) {
+      px(g, 0, 0, 96, 42, '#f4ecd8'); var c = ['#e94e7c', '#ffd36b', '#2d6cdf', '#1d1b24', '#9b59b6', '#4fd08a', '#f4a3b5', '#5fb6ff'];
+      for (var i = 0; i < 8; i++) px(g, 4 + i * 11, 4, 9, 9, c[i]);
+      px(g, 4, 17, 28, 20, '#cfd8e3'); px(g, 8, 21, 20, 12, '#9aa4ab'); px(g, 36, 17, 24, 20, '#f4a3b5'); px(g, 40, 27, 16, 6, '#fffaf0'); px(g, 64, 17, 28, 20, '#1d1b24'); px(g, 70, 23, 16, 2, '#ffd36b'); px(g, 70, 27, 10, 2, '#fffaf0');
+      [[18, 16], [48, 16], [78, 16]].forEach(function (q) { px(g, q[0], q[1], 2, 2, '#e0503c'); });
+    });
+    item(16.5, z0 + 1.3, function () { return 'Look at'; }, function () { return 'the mood board'; }, function () { note('Mood board', 'Eight colours, three layouts, one rule written in the corner: “If it looks like a template, start again.”'); }, 1.9);
+    box(18.7, zc, .9, 1.3, .9, 0, M('dtable', function () { return lam(0xf4f4f0); }), true);
+    var top = plane(18.6, 1.05, zc, 1, 1.3, Math.PI / 2, lam(0xffffff, canvasTex(32, 40, function (g) { px(g, 0, 0, 32, 40, '#fffaf0'); px(g, 4, 4, 24, 14, '#e8e0d0'); px(g, 4, 22, 11, 14, '#f4a3b5'); px(g, 17, 22, 11, 14, '#cfd8e3'); }))); top.rotation.x = -.5; void top;
+    wallArt(19.97, 1.5, zc + 1.6, 1.4, 1.6, -Math.PI / 2, 32, 40, function (g) { var c = ['#e94e7c', '#f4a3b5', '#ffd36b', '#4fd08a', '#5fb6ff', '#2d6cdf', '#9b59b6', '#1d1b24']; for (var i = 0; i < 8; i++) px(g, i * 4, 0, 4, 40, c[i]); for (var y = 8; y < 40; y += 8) px(g, 0, y, 32, 1, '#fffaf0'); });
+    box(16, z0 + 6.8, 2, .3, .06, 1.2, M('mshelf', function () { return lam(0xd6b98c); }), true);
+    for (var i = 0; i < 6; i++) { cyl(15.25 + i * .3, z0 + 6.8, .07, .14, 1.26, M('mug', function () { return lam(0xfffaf0); }), false, 10); }
+    item(16, z0 + 6.0, function () { return 'Inspect'; }, function () { return 'the mugs'; }, function () { note('Mug shelf', 'Six mugs. Identical. Lined up with a ruler. This is what the kitchen could have been.'); }, 1.8);
+    var ch = M('pinkch', function () { return lam(0xf4a3b5); }); box(14, z0 + .6, .8, .8, .45, 0, ch, true); box(14, z0 + .3, .8, .2, .9, 0, ch);
+    plant(19.3, z0 + .5, 1);
+    roomSign(16.5, z0 + 6.98, Math.PI, 'ERINA · DESIGN STUDIO', '#c9951f', '#fffaf0');
+  }
+  /* ---------- Raphael: front office ---------- */
+  function buildFrontOffice() {
+    var z0 = roomRows(1)[0], zc = z0 + 3.5;
+    wallArt(16.5, 1.7, z0 + .02, 3, 1.5, 0, 128, 64, function (g) {
+      px(g, 0, 0, 128, 64, '#1f4f8f');
+      [[10, 12, 24, 14], [18, 26, 10, 18], [48, 10, 14, 10], [50, 22, 14, 20], [66, 10, 34, 18], [90, 34, 14, 10], [30, 50, 8, 4]].forEach(function (r) { px(g, r[0], r[1], r[2], r[3], '#3f8f4a'); px(g, r[0] + 2, r[1] + 2, r[2] - 4, 2, '#4fa35a'); });
+      [[20, 18], [26, 34], [55, 15], [58, 30], [74, 16], [86, 20], [96, 38], [34, 52]].forEach(function (q) { px(g, q[0] - 1, q[1] - 1, 4, 4, 'rgba(255,211,107,.35)'); px(g, q[0], q[1], 2, 2, '#ffd36b'); });
+    });
+    item(16.5, z0 + 1.3, function () { return 'Look at'; }, function () { return 'the visitor map'; }, function () { note('Visitor map', 'A pretend map of where visitors come from, just for fun. Raphael doesn’t keep anyone’s details: nothing a visitor shares is saved.'); }, 1.9);
+    wallArt(19.97, 1.5, zc, 1.8, 1.4, -Math.PI / 2, 40, 32, function (g) { px(g, 0, 0, 40, 32, '#7a5236'); for (var y = 0; y < 4; y++) for (var x = 0; x < 5; x++) { px(g, 1 + x * 8, 1 + y * 8, 6, 6, '#3a2418'); if (rnd() < .6) px(g, 2 + x * 8, 3 + y * 8, 4, 3, '#fffaf0'); } });
+    var sofa = M('sofa', function () { return lam(0x3d5a8a); }); box(16.5, z0 + 6.55, 2.2, .7, .45, 0, sofa, true); box(16.5, z0 + 6.85, 2.2, .2, .9, 0, sofa);
+    box(14, z0 + 1, .9, .6, .74, 0, M('wdesk', function () { return lam(0x7a5236); }), true); cyl(14.2, z0 + 1, .1, .25, .74, glow(0xffe7a8), false, 8);
+    plant(19.3, z0 + 6.4, 1.1); plant(13.7, z0 + 6.4, .9);
+    roomSign(16.5, z0 + 6.98, Math.PI, 'RAPHAEL · FRONT OFFICE', '#ffffff', '#2d6cdf');
+  }
+  /* ---------- the gym ---------- */
+  function buildGym() {
+    var z0 = roomRows(4)[0], zc = z0 + 3.5;
+    wallArt(19.97, 1.5, zc, 4.5, 2, -Math.PI / 2, 64, 32, function (g) { for (var y = 0; y < 32; y++) px(g, 0, y, 64, 1, rgb([150, 186, 210], 1 - y * .008)); for (var i = 0; i < 6; i++) px(g, 6 + i * 11, 3 + i * 2, 1, 8, 'rgba(255,255,255,.6)'); px(g, 0, 0, 64, 1, '#9aa4ab'); px(g, 0, 31, 64, 1, '#9aa4ab'); });
+    var dark = M('gdark', function () { return lam(0x2b2b30); });
+    box(18.4, z0 + 1.3, 1.7, .75, .08, 0, dark); box(18.4, z0 + 1.3, 1.5, .55, .01, .08, M('belt', function () { return lam(0x111114); }));
+    box(19.3, z0 + 1, .06, .06, 1.1, 0, dark, true); box(19.3, z0 + 1.6, .06, .06, 1.1, 0, dark, true); box(19.3, z0 + 1.3, .12, .7, .25, 1.05, dark); plane(19.23, 1.2, z0 + 1.3, .5, .18, -Math.PI / 2, glow(0x5cff9d));
+    cyl(15.6, z0 + 1.3, .25, 1.05, .75, M('bag', function () { return lam(0xb02a2a); }), true, 10); cyl(15.6, z0 + 1.3, .015, 1.2, 1.8, M('chain', function () { return lam(0x9aa4ab); }), false, 4);
+    item(15.6, z0 + 1.3, function () { return 'Punch'; }, function () { return 'the bag'; }, function () { Snd.act('punch', 1); toast('You punch the bag. The bag wins. Kenshin nods politely.'); }, 1.6);
+    box(16.3, z0 + 4.8, .8, 1.8, .02, 0, M('mat', function () { return lam(0x7a4fd0); }));
+    box(19.4, z0 + 5.2, .4, 1.6, 1, 0, dark, true);
+    for (var i = 0; i < 4; i++) { var db = cyl(19.15, z0 + 4.6 + i * .4, .07, .3, .35 + (i % 2) * .4, M('dumb', function () { return lam(0x5a5f68); }), false, 8); db.rotation.x = Math.PI / 2; }
+    box(14.2, z0 + 6.3, 1.4, .4, .45, 0, M('bench', function () { return lam(0x1d1b24); }), true);
+    cyl(13.6, z0 + .5, .2, 1, 0, M('cooler', function () { return lam(0xe8eef2); }), true, 8); cyl(13.6, z0 + .5, .17, .45, 1, glow(0x7fc8ff), false, 8);
+    roomSign(16.5, z0 + .03, 0, 'GYM · OPEN 24/7', '#ffffff', '#f07828');
+  }
+
   /* ================= sound: music + effects, all synthesized (no audio files) ================= */
   var Snd = (function () {
     var ctx = null, master = null, music = null, sfx = null, nbuf = null, on = true, timer = 0, nextT = 0, s16 = 0, playing = false;
@@ -374,7 +539,7 @@
         else if (surf === 'metal') { tone(t, 900, 620, .05, .025, 'triangle'); noise(t, .04, .06, 'bandpass', 3000, 2); }
         else { noise(t, .06, .16, 'bandpass', 520, 1); tone(t, 110, 70, .05, .05, 'sine'); }
       },
-      door: function (open) { if (!ok()) return; var t = now(); if (open) { tone(t, 190, 115, .45, .05, 'sawtooth', sfx, ['bandpass', 700]); noise(t + .05, .3, .06, 'bandpass', 1200, .7); } else { tone(t, 95, 48, .18, .3, 'sine'); noise(t, .12, .12, 'lowpass', 500); } },
+      door: function (open, v) { if (!ok()) return; var t = now(); v = v == null ? 1 : v; if (open) { tone(t, 190, 115, .45, .05 * v, 'sawtooth', sfx, ['bandpass', 700]); noise(t + .05, .3, .06 * v, 'bandpass', 1200, .7); } else { tone(t, 95, 48, .18, .3 * v, 'sine'); noise(t, .12, .12 * v, 'lowpass', 500); } },
       knock: function () { if (!ok()) return; var t = now(); [0, .17, .34].forEach(function (d) { tone(t + d, 150, 70, .09, .35, 'sine'); noise(t + d, .05, .12, 'lowpass', 700); }); },
       notice: function () { if (!ok()) return; var t = now(); tone(t, 880, 0, .06, .06, 'square', sfx, ['lowpass', 3000]); tone(t + .07, 1320, 0, .09, .06, 'square', sfx, ['lowpass', 3000]); },
       blip: function (id) { if (!ok()) return; var v = VOICE[id] || [240, 'square'], f = v[0] * (1 + (Math.random() - .5) * .3); tone(now(), f, f * 1.04, .055, id === 'kuroko' ? .03 : .045, v[1], sfx, ['lowpass', 2200]); },
@@ -396,6 +561,8 @@
         else if (kind === 'ring') { tone(t, 1320, 0, .08, .03 * v, 'square'); tone(t + .1, 1320, 0, .08, .03 * v, 'square'); }
         else if (kind === 'sip') { noise(t, .15, .04 * v, 'bandpass', 900, 2); }
         else if (kind === 'idea') { [784, 1047, 1319].forEach(function (f, k) { tone(t + k * .06, f, 0, .1, .04 * v, 'triangle'); }); }
+        else if (kind === 'punch') { tone(t, 120, 55, .12, .32 * v, 'sine'); noise(t, .07, .14 * v, 'lowpass', 450); }
+        else if (kind === 'run') { for (var r2 = 0; r2 < 4; r2++) { tone(t + r2 * .2, 90, 60, .06, .12 * v, 'sine'); noise(t + r2 * .2, .04, .05 * v, 'lowpass', 400); } }
         else if (kind === 'ball') { tone(t, 140, 80, .1, .2 * v, 'sine'); noise(t, .05, .06 * v, 'lowpass', 600); }
       }
     };
@@ -413,52 +580,65 @@
       { at: [3.1, 46.5], look: [1, 46.5], emotes: ['…', '!'], snd: 'type', dur: [6, 9], line: 'Updating the plan on the big screens. Three things today, in order.' },
       { at: [5.9, 44.3], frames: ['desk'], emotes: ['…'], snd: 'type', dur: [6, 9], line: 'Writing down what this session decided, so nothing lives only in a chat.' },
       { at: [4.1, 48.3], look: [5, 46.5], emotes: ['?', 'bulb'], snd: 'idea', dur: [5, 7], line: 'Looking at the week on the hologram. Something has to give, and I’m finding out what.' },
+      { at: [18.3, 12.3], frames: ['side1', 'side2'], period: .22, snd: 'run', dur: [8, 11], line: 'Treadmill. I don’t get tired; I just like a routine.' },
       { at: [3.2, 49.3], frames: ['read'], emotes: ['…'], snd: 'page', dur: [4, 6], line: 'Reading my own notes. Past me left good ones, mostly.' }
     ],
     kenshin: [
       { at: [17.6, 46.5], look: [20, 46.5], emotes: ['…', '!'], snd: 'type', dur: [6, 9], line: 'Watching the monitors. One red line earlier; it was my own test.' },
       { at: [16.3, 47.9], frames: ['act1', 'act2', 'act2', 'sheathe'], period: .7, snd: 'swish', dur: [5, 7], line: 'Sword drills. Same idea as security: practise the boring parts until they’re automatic.' },
       { at: [15.3, 44.9], frames: ['desk'], emotes: ['…'], snd: 'type', dur: [5, 8], line: 'Scanning the repo for keys and passwords that shouldn’t be there.' },
+      { at: [15.6, 12.2], frames: ['throw', 'front'], period: .35, snd: 'punch', dur: [6, 8], line: 'Punching bag. Better the bag than the firewall.' },
       { at: [14.7, 48.4], look: [13.7, 49.4], emotes: ['!'], dur: [3, 5], line: 'Checking the server rack. Lights are green. I trust green, then I check anyway.' }
     ],
     senku: [
       { at: [4.2, 36.4], look: [4.2, 35], emotes: ['?', '?', '…', 'bulb'], period: 1.6, snd: 'chalk', dur: [8, 11], line: 'Working a problem on the whiteboard. Two tools left; the numbers will pick one.' },
       { at: [2.7, 38.4], frames: ['act1', 'act2'], period: .8, emotes: ['spark'], snd: 'bubble', fx: 'bubbles', dur: [6, 8], line: 'Mixing a test batch. Science is just checking, carefully, again.' },
       { at: [5.4, 37.4], look: [6.3, 36], emotes: ['!'], dur: [3, 5], line: 'Checking the telescope. No reason. Some things you just want to see.' },
+      { at: [11.0, 4.0], frames: ['coffee'], emotes: ['♪'], snd: 'sip', dur: [4, 6], line: 'Caffeine. A perfectly good chemical.' },
       { at: [4.6, 40.1], frames: ['read'], emotes: ['…'], snd: 'page', dur: [4, 6], line: 'Reading the pricing pages so you don’t have to. Footnotes included.' }
     ],
     raphael: [
-      { at: [5.4, 53.6], frames: ['desk'], emotes: ['…'], snd: 'type', dur: [6, 9], line: 'Answering a visitor on the site. They asked if Joe is real. He is.' },
+      { at: [5.4, 53.6], frames: ['desk'], emotes: ['…'], snd: 'type', dur: [7, 10], line: 'Answering a visitor on the site. They asked if Joe is real. He is.' },
       { at: [5.4, 53.0], frames: ['wave'], emotes: ['heart'], dur: [2, 3], line: 'Waving at whoever walks in. That’s you, right now.' },
-      { at: [5.1, 55.7], frames: ['phone'], emotes: ['…'], snd: 'ring', dur: [4, 6], line: 'Taking a call. Well, pretending. I’m a website.' }
+      { at: [16.5, 36.3], look: [16.5, 35], emotes: ['heart', '♪'], dur: [4, 6], line: 'Looking at the visitor map. It’s pretend, but I like the dots.' },
+      { at: [18.9, 38.5], look: [20, 38.5], emotes: ['…'], snd: 'page', dur: [3, 5], line: 'Sorting messages for Joe. The real questions go straight to him.' },
+      { at: [15.2, 40.4], frames: ['phone'], emotes: ['…'], snd: 'ring', dur: [4, 6], line: 'Taking a call. Well, pretending. I’m a website.' }
     ],
     levi: [
-      { at: [9.6, 22.5], look: [8, 22.5], emotes: ['…', '!'], dur: [3, 5], line: 'Checking Rohan’s door. His room isn’t built yet, and I want it done right.' },
-      { at: [10.5, 18.0], frames: ['read'], emotes: ['…'], snd: 'page', dur: [4, 6], line: 'Going through the roster. One job each. Nobody doing two.' },
-      { at: [11.4, 30.5], look: [12, 30.5], emotes: ['!'], dur: [3, 5], line: 'Inspecting Nami’s door. Clean. Good.' },
-      { at: [10.4, 12.6], frames: ['act1', 'act3'], period: .9, snd: 'swish', dur: [3, 5], line: 'Keeping in shape between audits.' }
+      { at: [4, 28.3], look: [4, 27], emotes: ['…', '!'], dur: [5, 7], line: 'Checking the org chart. One job each. Nobody doing two.' },
+      { at: [4.4, 30.9], frames: ['desk'], emotes: ['…'], snd: 'type', dur: [5, 8], line: 'Writing up this week’s audit. Short, exact, no opinions without a fix.' },
+      { at: [5.0, 32.4], frames: ['coffee'], emotes: ['♪'], snd: 'sip', dur: [4, 6], line: 'Tea. Properly brewed. Don’t touch the pot.' },
+      { at: [9.6, 22.5], look: [8, 22.5], emotes: ['…', '!'], dur: [3, 5], line: 'Inspecting Rohan’s door. There’s a fingerprint on it. Of course there is.' },
+      { at: [16.3, 16.0], frames: ['stretch'], dur: [5, 7], line: 'Stretching. A stiff team lead is a slow team lead.' },
+      { at: [11.4, 38.5], look: [12, 38.5], emotes: ['!'], dur: [3, 5], line: 'Checking Raphael’s door. Clean. Good.' }
     ],
     rohan: [
-      { at: [3.9, 6.9], frames: ['act1', 'act2'], period: 1.3, emotes: ['?', 'bulb'], dur: [6, 8], line: 'Rewriting a headline. Version nine. It’s getting shorter.' },
+      { at: [4.0, 20.6], look: [4, 19.7], emotes: ['…', '?', 'bulb'], period: 1.5, snd: 'type', dur: [7, 10], line: 'Typing draft ten. It’s shorter than draft nine, which was shorter than draft eight.' },
+      { at: [4.9, 23.9], frames: ['read'], emotes: ['…'], snd: 'page', dur: [5, 7], line: 'Reading. Good writers steal; great ones at least read first.' },
+      { at: [3.5, 25.2], look: [3.5, 26], emotes: ['?', '!'], dur: [4, 6], line: 'Rearranging the index cards. The story is in there somewhere.' },
       { at: [3.0, 2.3], look: [3, 1.3], emotes: ['…'], snd: 'coffee', dur: [3, 4], line: 'Making coffee. Words need fuel.' },
-      { at: [4.6, 3.4], frames: ['coffee'], emotes: ['♪'], snd: 'sip', dur: [4, 6], line: 'Drinking that coffee and judging the menu board’s grammar.' },
-      { at: [2.2, 8.4], frames: ['read'], emotes: ['…'], snd: 'page', dur: [4, 6], line: 'Reading out loud in my head. If it sounds wrong, it is wrong.' }
-    ],
-    erina: [
-      { at: [8.4, 6.6], frames: ['act1', 'act2'], period: 1.4, emotes: ['…', 'heart'], dur: [5, 7], line: 'Tasting. Acceptable. That’s my highest praise for a kitchen this ugly.' },
-      { at: [6.8, 2.3], look: [6.5, 1.3], emotes: ['!', '?'], dur: [3, 5], line: 'Looking at these mugs. None of them match. Somebody chose this.' },
-      { at: [11.9, 7.4], frames: ['coffee'], emotes: ['…'], snd: 'sip', dur: [4, 6], line: 'Coffee break. Don’t read anything into it.' }
-    ],
-    nami: [
-      { at: [12.2, 8.5], frames: ['desk'], emotes: ['…', '!'], snd: 'type', dur: [6, 8], line: 'Going through receipts. One free trial turns paid on Friday. Noted.' },
-      { at: [7.6, 3.2], frames: ['phone'], emotes: ['…'], snd: 'ring', dur: [4, 6], line: 'On the phone about a price increase. I don’t like surprises.' },
-      { at: [6.1, 7.6], frames: ['coffee'], emotes: ['♪'], snd: 'sip', dur: [3, 5], line: 'Free coffee. Best price there is.' }
+      { at: [4.6, 3.4], frames: ['act1', 'act2'], period: 1.3, emotes: ['?', 'bulb'], dur: [5, 7], line: 'Fixing a headline in my head while the coffee cools.' }
     ],
     kuroko: [
+      { at: [2.8, 14.5], look: [1, 14.5], emotes: ['…', '!'], snd: 'type', dur: [7, 10], line: 'Trimming the edit. Fourteen frames. You won’t notice them gone; that’s the point.' },
+      { at: [5.0, 13.0], frames: ['throw', 'front'], period: .6, snd: 'ball', dur: [4, 6], line: 'Shooting hoops. The trick is nobody sees where the pass came from.' },
+      { at: [5.4, 16.0], frames: ['read'], emotes: ['…'], snd: 'page', dur: [5, 7], line: 'Reading on the beanbag. It’s quiet here. Like me.' },
       { at: [16.7, 2.0], look: [18.4, 2], emotes: ['♪', '!'], snd: 'arcade', dur: [6, 8], line: 'Playing the cat game. High score. Nobody noticed.' },
-      { at: [17.2, 6.4], frames: ['read'], emotes: ['…'], snd: 'page', dur: [5, 7], line: 'Reading on the beanbag. It’s quiet here. Like me.' },
-      { at: [13.4, 6.9], frames: ['throw', 'front'], period: .6, snd: 'ball', dur: [3, 4], line: 'Practising passes. The trick is that nobody sees where it came from.' },
-      { at: [13.3, 4.0], look: [15, 4], emotes: ['…'], dur: [3, 4], line: 'Watching the ping-pong table. Waiting for a partner who can see me.' }
+      { at: [13.4, 6.9], frames: ['phone'], emotes: ['…'], snd: 'ring', dur: [3, 5], line: 'Checking a render on my phone. Still exporting.' }
+    ],
+    nami: [
+      { at: [18.0, 30.5], look: [20, 30.5], emotes: ['…', '!'], snd: 'type', dur: [6, 8], line: 'Going through receipts. One free trial turns paid on Friday. Noted.' },
+      { at: [18.4, 32.6], look: [19.3, 33.3], emotes: ['!', 'heart'], dur: [3, 4], line: 'Checking the safe. Everything is where I left it. Good.' },
+      { at: [16.5, 28.3], look: [16.5, 27], emotes: ['…', '♪'], dur: [4, 6], line: 'Updating the spending chart. Down again. I love this chart.' },
+      { at: [15.2, 31.5], frames: ['phone'], emotes: ['…'], snd: 'ring', dur: [4, 6], line: 'On the phone about a price increase. I don’t like surprises.' },
+      { at: [6.1, 7.6], frames: ['coffee'], emotes: ['♪'], snd: 'sip', dur: [3, 5], line: 'Free coffee. Best price there is.' }
+    ],
+    erina: [
+      { at: [16.5, 20.3], look: [16.5, 19], emotes: ['?', '!', 'heart'], dur: [6, 8], line: 'Arranging the mood board. If it looks like a template, it comes down.' },
+      { at: [17.4, 22.5], frames: ['read'], emotes: ['…'], snd: 'page', dur: [5, 7], line: 'Sketching a layout at the drafting table. Version three. The first two were fine; fine isn’t good.' },
+      { at: [16.0, 25.0], look: [16, 26], emotes: ['heart'], dur: [3, 4], line: 'Admiring the mugs. They match. As mugs should.' },
+      { at: [8.4, 6.6], frames: ['act1', 'act2'], period: 1.4, emotes: ['…', 'heart'], dur: [5, 7], line: 'Tasting. Acceptable. That’s my highest praise for a kitchen this ugly.' },
+      { at: [6.8, 2.3], look: [6.5, 1.3], emotes: ['!', '?'], dur: [3, 5], line: 'Looking at the kitchen mugs. None of them match. Somebody chose this.' }
     ]
   };
   var SCRIPT = {
@@ -490,7 +670,7 @@
       job: ['I judge anything that moves: cuts, pacing, captions, sound hits.', 'I give exact timestamps and the fix. Quiet work, but you’d notice if it was missing.'],
       more: 'Anything else?', card: 'My desk. You probably walked past it.', bye: ['I’ll be around. Probably right behind you.'] }
   };
-  var START = { jarvis: [4.2, 47.6], kenshin: [17.4, 45.6], senku: [3.4, 39.2], raphael: [5.4, 53.6], levi: [10.5, 14], rohan: [4.6, 3.4], nami: [7.6, 3.2], erina: [8.4, 6.6], kuroko: [13.2, 6.8] };
+  var START = { jarvis: [4.2, 47.6], kenshin: [17.4, 45.6], senku: [3.4, 39.2], raphael: [5.4, 53.6], levi: [4.4, 30.2], rohan: [4.6, 21.6], nami: [17.2, 30.5], erina: [16.5, 21.2], kuroko: [3.6, 14.5] };
 
   /* ---------- emote icons drawn in code ---------- */
   var EMO = {};
@@ -514,13 +694,13 @@
   var NS = .5, NW = GW * 2, NH = GH * 2, nav = null;
   function freeAt(x, z, r) {
     for (var cz = Math.floor(z - r); cz <= Math.floor(z + r); cz++) for (var cx = Math.floor(x - r); cx <= Math.floor(x + r); cx++) {
-      var c = C(cx, cz); if (!c || c.solid) { if (hitR(x, z, cx, cx + 1, cz, cz + 1, r)) return false; }
+      var c = C(cx, cz); if (!c || (c.solid && !c.door)) { if (hitR(x, z, cx, cx + 1, cz, cz + 1, r)) return false; }
     }
     for (var i = 0; i < solids.length; i++) { var s = solids[i]; if (hitR(x, z, s.x0, s.x1, s.z0, s.z1, r)) return false; }
     return true;
   }
   function hitR(x, z, x0, x1, z0, z1, r) { var nx = Math.max(x0, Math.min(x, x1)), nz = Math.max(z0, Math.min(z, z1)); return (x - nx) * (x - nx) + (z - nz) * (z - nz) < r * r; }
-  function buildNav() { nav = new Uint8Array(NW * NH); for (var j = 0; j < NH; j++) for (var i = 0; i < NW; i++) nav[j * NW + i] = freeAt((i + .5) * NS, (j + .5) * NS, .3) ? 1 : 0; }
+  function buildNav() { nav = new Uint8Array(NW * NH); for (var j = 0; j < NH; j++) for (var i = 0; i < NW; i++) nav[j * NW + i] = freeAt((i + .5) * NS, (j + .5) * NS, .22) ? 1 : 0; }
   function nidx(x, z) { var i = Math.floor(x / NS), j = Math.floor(z / NS); return (i < 0 || j < 0 || i >= NW || j >= NH) ? -1 : j * NW + i; }
   function nearestFree(k) {
     if (k >= 0 && nav[k]) return k; var i0 = k % NW, j0 = Math.floor(k / NW);
@@ -617,9 +797,17 @@
       else {
         var dx = p[0] - n.x, dz = p[1] - n.z, d = Math.hypot(dx, dz), sp = n.id === 'levi' ? 1.25 : 1.05;
         var nx = n.x + dx / (d || 1) * Math.min(d, sp * dt), nz = n.z + dz / (d || 1) * Math.min(d, sp * dt);
-        if (Math.hypot(me.x - nx, me.z - nz) < .75) { n.hx = dxp / (dp || 1); n.hz = dzp / (dp || 1); setFrame(n, 'front'); if (!n.excuse) { n.excuse = true; emote(n, '!'); n.emT = 1; } }   /* you're in the way: they wait for you */
+        var ahead = C(Math.floor(n.x + dx / (d || 1) * .9), Math.floor(n.z + dz / (d || 1) * .9));
+        if (ahead && ahead.door) { if (!ahead.door.open) openDoor(ahead.door, true, vol, true); else if (ahead.door.byNpc != null) ahead.door.byNpc = Math.max(ahead.door.byNpc, 3); }
+        /* two teammates meeting: the one lower in the list has right of way; the other waits up to a second, then
+           squeezes past (no yielding to someone standing still, and no "after you" loops) */
+        if (n.ghost > 0) n.ghost -= dt;
+        var me_i = npcs.indexOf(n), crowd = !(n.ghost > 0) && npcs.some(function (o, oi) { return o !== n && o.st === 'walk' && oi < me_i && Math.hypot(o.x - nx, o.z - nz) < .55 && Math.hypot(o.x - nx, o.z - nz) < Math.hypot(o.x - n.x, o.z - n.z); });
+        if (crowd && (n.yieldT = (n.yieldT || 0) + dt) > 1) { n.ghost = 2; n.yieldT = 0; crowd = false; }
+        if (crowd) setFrame(n, viewFrame(n, false, t));
+        else if (Math.hypot(me.x - nx, me.z - nz) < .75) { n.hx = dxp / (dp || 1); n.hz = dzp / (dp || 1); setFrame(n, 'front'); if (!n.excuse) { n.excuse = true; emote(n, '!'); n.emT = 1; } }   /* you're in the way: they wait for you */
         else {
-          n.excuse = false; n.x = nx; n.z = nz; if (d > .001) { n.hx = dx / d; n.hz = dz / d; }
+          n.excuse = false; if (!(n.ghost > 0)) n.yieldT = 0; n.x = nx; n.z = nz; if (d > .001) { n.hx = dx / d; n.hz = dz / d; }
           if (d <= sp * dt + .001) n.path.shift();
           setFrame(n, viewFrame(n, true, t)); bob = Math.abs(Math.sin(t * 7.2 + n.ph)) * .04;
         }
@@ -668,7 +856,7 @@
     if (dx && !blockedAt(me.x + dx, me.z)) me.x += dx;
     if (dz && !blockedAt(me.x, me.z + dz)) me.z += dz;
   }
-  var SURF = { hall: 'carpet', lobby: 'wood', kitchen: 'tile', senku: 'tile', jarvis: 'metal', kenshin: 'metal' };
+  var SURF = { hall: 'carpet', lobby: 'wood', kitchen: 'tile', senku: 'tile', jarvis: 'metal', kenshin: 'metal', levi: 'wood', rohan: 'wood', kuroko: 'carpet', nami: 'wood', erina: 'tile', raphael: 'carpet', gym: 'carpet' };
   function step(dt) {
     var f = (keys.w ? 1 : 0) - (keys.s ? 1 : 0), s = (keys.d ? 1 : 0) - (keys.a ? 1 : 0), turn = (keys.tr ? 1 : 0) - (keys.tl ? 1 : 0);
     if (joy && joy.on) { f += -joy.y; s += joy.x; }
@@ -688,6 +876,9 @@
         var k = Math.floor(me.bob / Math.PI); if (k !== me.stepK) { me.stepK = k; var c = C(Math.floor(me.x), Math.floor(me.z)); Snd.step(SURF[c && c.reg] || 'carpet'); }
       }
     } else me.bob *= .9;
+    doors.forEach(function (d) {   /* doors the team opened close behind them once nobody is in the way */
+      if (d.byNpc > 0) { d.byNpc -= dt; if (d.byNpc <= 0) { var dd = Math.hypot(me.x - d.x, me.z - d.z); if (dd < 1.4 || npcs.some(function (n) { return Math.hypot(n.x - d.x, n.z - d.z) < 1.4; })) d.byNpc = 1; else openDoor(d, false, Math.max(0, 1 - dd / 7)); } }
+    });
     doors.forEach(function (d) { if (d.ang !== d.target) { var k2 = Math.min(1, dt * 5); d.ang += (d.target - d.ang) * k2; if (Math.abs(d.target - d.ang) < .01) d.ang = d.target; d.pivot.rotation.y = d.ang; } });
     var t = performance.now() / 1000;
     if (!calm()) blinkers.forEach(function (b) {
@@ -820,7 +1011,7 @@
       '<div class="o3-joy" aria-hidden="true" hidden><i></i></div>' +
       '<button class="o3-act mono" type="button" hidden>Talk</button>' +
       '<div class="o3-help"><div class="o3-card"><p class="o3-kicker mono">My AI team · first person</p><h2>You’re Joe today.</h2>' +
-        '<p>Walk the hallway, open a door, talk to the team or just watch them work. Three rooms are finished; the rest of the team hangs out in the kitchen.</p>' +
+        '<p>Walk the hallway, open any door, talk to the team or just watch them work. Everyone has their own room, and they wander to the kitchen and the gym.</p>' +
         '<ul class="o3-keys mono"></ul><button class="o3-go mono" type="button">Start walking</button></div></div>';
     document.body.appendChild(stage);
     canvas = stage.querySelector('.o3-c');
@@ -934,5 +1125,5 @@
     if (team().resume) team().resume();
     if (opener && opener.focus) opener.focus({ preventScroll: true });
   }
-  window.Office3D = { open: open, close: close, _me: me, _npcs: npcs, _snd: Snd };   /* _me / _npcs: let a test script stand Joe somewhere and watch the team */
+  window.Office3D = { open: open, close: close, _me: me, _npcs: npcs, _snd: Snd, _doors: doors };   /* _me / _npcs: let a test script stand Joe somewhere and watch the team */
 })();
