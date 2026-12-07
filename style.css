@@ -1807,3 +1807,8 @@ html.running:not(.run-paused) .tabpanel.on .node.done:not(:has(.lit)) { filter: 
 html.running:not(.run-paused) .bg-net { filter: blur(1.6px); }
 html.running:not(.run-paused) .tabpanel.on .tile-go, html.running:not(.run-paused) .tabpanel.on .filters { filter: blur(1.2px); opacity: .7; }
 @media (prefers-reduced-motion: reduce) { html.running .tabpanel.on .node, html.running .bg-net { filter: none !important; opacity: 1 !important; } }
+/* phone top bar: name and "Technical VA" both centered (wide letter-spacing balanced with matching left padding) */
+@media (max-width: 959px) {
+  .m-name { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .m-name small { padding-left: .22em; text-align: center; }
+}
