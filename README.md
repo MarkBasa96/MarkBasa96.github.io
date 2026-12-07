@@ -24,6 +24,8 @@ My portfolio, résumé, pricing and contact page in one, set up for hiring me as
 - **My AI team**: my AI agents as living pixel characters. They walk, read, nap, play cards and catch, show off their signature moves, and sometimes walk up to whisper to my photo, which watches them and reacts. Drag one to carry it; let go and it drops with a pixel dust puff. Tap one to see what it does. During a Run they line up as an org chart.
 - **MindMiners** and my other live apps, as cards and app icons.
 - **Book a call** opens my Google Calendar booking page.
+- **Ask Raphael** (bottom-right on every tab, or `Alt R`): a pretend AI chat with no API behind it. She "thinks" through a few steps, shows you what your own browser already shares (IP, rough location, device, local time), then politely refuses to waste tokens and points you to the FAQ, Pricing and Book a call. Nothing is stored; the only outside call is one IP lookup (ipwho.is, falling back to ipapi.co) after you ask.
+- **One screen, no scrolling** on Toolbox, My AI team, Second brain, Pricing, Contact and FAQ, on phones and laptops.
 - A portrait that follows your cursor, a light switch that puts me to sleep, a pixel cat called Demi, and a small cat game.
 - Light and dark theme, phone layout with a menu drawer and pull to refresh, keyboard search (`Ctrl K`), soft click and hover sounds (off until you turn them on). Reduced-motion settings are respected.
 
@@ -38,6 +40,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no package manager.
 | `app.js` | Rendering, tabs, workflow runner, face, the living Team tab, cat, sounds, search |
 | `brain.js` | The 3D second-brain graph (three.js, loaded from `assets/brain/`) |
 | `game.js` | The cat mini game |
+| `raphael.js` | The Raphael chat (thinking steps, browser facts, no-answer reply) |
 | `data/projects.json` | Every project card |
 | `data/profile.json` | Name, text, stats, experience, toolbox, team |
 | `data/brain.json` | Note titles for the graph |

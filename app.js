@@ -392,7 +392,7 @@
       W = box.clientWidth;
       if (root.classList.contains('fit-tab')) {   /* phone: exactly the space left above the bottom bar */
         var fh = Math.max(200, fitSpace(box, 8)); box.style.height = fh + 'px';
-        rFit = Math.max(11, Math.min(24, Math.floor(Math.sqrt(W * fh * 0.30 / (bs.length * Math.PI))))); return;   /* more tools = smaller balls, always one screen */
+        rFit = Math.max(11, Math.min(W < 520 ? 24 : 33, Math.floor(Math.sqrt(W * fh * 0.30 / (bs.length * Math.PI))))); return;   /* more tools = smaller balls, always one screen */
       }
       rFit = 0;
       var cap = Math.floor(Math.sqrt(W * 600 * 0.30 / (Math.max(1, bs.length) * Math.PI)));   /* desktop: shrink balls only when there are too many to fit */
@@ -1533,7 +1533,7 @@
     }
   }
   /* ---------- phones: Second brain, Toolbox, Team, Contact and FAQ fit exactly one screen ---------- */
-  var FIT_TABS = ['brain', 'toolbox', 'team', 'contact', 'faq'], fitMQ = window.matchMedia('(max-width: 959px)');
+  var FIT_TABS = ['brain', 'toolbox', 'team', 'contact', 'faq'], DESK_FIT = ['brain', 'toolbox', 'team'], fitMQ = window.matchMedia('(max-width: 959px)');
   function fitSpace(el, gap) {   /* px from the element's top (page at the top) down to the bottom bar or screen edge */
     var bar = document.querySelector('.bottombar'), limit = window.innerHeight;
     if (bar && getComputedStyle(bar).display !== 'none') limit = bar.getBoundingClientRect().top;
@@ -1542,7 +1542,7 @@
   var fitBusy = false, fitTrim = {};   /* per-tab correction for spacing below the stretchy area, measured once */
   function applyFit() {
     if (fitBusy) return; fitBusy = true;
-    var on = fitMQ.matches && FIT_TABS.indexOf(curTab) >= 0, y = window.pageYOffset;
+    var on = (fitMQ.matches ? FIT_TABS : DESK_FIT).indexOf(curTab) >= 0, y = window.pageYOffset;
     root.classList.toggle('fit-tab', on);
     if (on && y) window.scrollTo(0, 0);
     var stage = document.getElementById('brain-stage');
