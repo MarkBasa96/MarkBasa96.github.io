@@ -1812,3 +1812,5 @@ html.running:not(.run-paused) .tabpanel.on .tile-go, html.running:not(.run-pause
   .m-name { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .m-name small { padding-left: .22em; text-align: center; }
 }
+/* Team tab: title centered over Joe's photo and the crew (Joe 2026-12-07) */
+.oc-team .team-h { text-align: center; text-wrap: balance; }
