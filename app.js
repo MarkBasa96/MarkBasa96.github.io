@@ -206,6 +206,15 @@
     var sk = $('#p-skills'); if (sk && (p.core_skills || []).length) sk.innerHTML = p.core_skills.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     setText('p-status', p.status); setText('p-loc', p.location + (p.location_note ? ' · ' + p.location_note.split(',')[0] : ''));
     $('#stats').innerHTML = (p.stats || []).map(function (s) { return '<li><b>' + esc(s.value) + '</b><span>' + esc(s.label) + '</span></li>'; }).join('');
+    setText('p-title', p.title); setText('p-photo-note', p.photo_note);
+    setText('p-loc', p.location + ' · UTC+8');
+    var cs = p.case_study;
+    if (cs && $('#case-flow')) {
+      setText('h-case', cs.title); setText('case-tool', cs.tool); setText('case-problem', cs.problem);
+      $('#case-flow').innerHTML = cs.steps.map(function (s) { return '<li class="cstep"><small class="mono">' + esc(s.type) + '</small><b>' + esc(s.text) + '</b></li>'; }).join('');
+      $('#case-res').innerHTML = cs.results.map(function (r) { return '<li><b>' + esc(r.value) + '</b><span>' + esc(r.label) + '</span></li>'; }).join('');
+    }
+    if ($('#terms')) $('#terms').innerHTML = (p.work_terms || []).map(function (t) { return '<div><dt>' + esc(t.label) + '</dt><dd>' + esc(t.value) + '</dd></div>'; }).join('');
     setText('reply-note', p.reply_note);
     var l = $('#email-link'); if (l) { l.textContent = p.email; l.href = 'mailto:' + p.email; }
     $$('.last-updated').forEach(function (e) { e.textContent = ymd(DATA.projects.last_updated); });
@@ -1596,11 +1605,11 @@
   function renderShowcase() {
     var box = $('#tiles'); if (!box) return;
     var tiles = [
-      { tab: 'how', icon: 'route', t: 'Automations that run themselves', x: 'n8n, Power Automate and Claude Code. 20+ workflow automations shipped, and one email workflow cut each priority request from 20 minutes to 2–3.' },
-      { tab: 'work', icon: 'grid', t: 'Apps people actually use', x: 'Gastos, Patas, Demi Plank, GoniLift and more. Live now, ready to try.' },
-      { tab: 'team', icon: 'bot', t: 'An AI team on call', x: 'Raphael, Jarvis and six specialists, each with a job and a voice of their own.' },
-      { tab: 'brain', icon: 'brain', t: 'A second brain', x: 'Every note I write, linked, so my AI remembers decisions, mistakes and preferences between sessions.' },
+      { tab: 'how', icon: 'route', t: 'Automations that run themselves', x: 'n8n and Power Automate, with webhooks, API calls, error alerts and a written SOP for every build.' },
       { tab: 'experience', icon: 'briefcase', t: 'Led a team', x: 'Led 4 VAs on 300+ requests a month, with SOPs, QA and a KPI dashboard.' },
+      { tab: 'pricing', icon: 'wallet', t: 'Clear pricing', x: 'From $15 an hour, monthly support from $300, automation builds from $300.' },
+      { tab: 'work', icon: 'grid', t: 'Apps you can try today', x: 'Gastos, Patas, Demi Plank, GoniLift and more, live now.' },
+      { tab: 'team', icon: 'bot', t: 'My AI team, with my approval', x: 'Specialist AI agents check security, research, writing and design. Nothing ships without my OK.' },
       { tab: 'contact', icon: 'mail', t: "Let's work together", x: 'Part-time and project work. Usually replies within a day, Manila time.' }
     ];
     box.innerHTML = tiles.map(function (k) {
@@ -2174,7 +2183,7 @@
       { g: 'Pages', label: 'Second brain', icon: 'brain', run: function () { jump('brain'); } },
       { g: 'Pages', label: 'Experience', icon: 'briefcase', run: function () { jump('experience'); } },
       { g: 'Pages', label: 'Toolbox', icon: 'spark', run: function () { jump('toolbox'); } },
-      { g: 'Pages', label: 'Team', icon: 'bot', run: function () { jump('team'); } },
+      { g: 'Pages', label: 'My AI team', icon: 'bot', run: function () { jump('team'); } },
       { g: 'Pages', label: 'Pricing', icon: 'wallet', run: function () { jump('pricing'); } },
       { g: 'Pages', label: 'Contact', icon: 'mail', run: function () { jump('contact'); } },
       { g: 'Pages', label: 'FAQ', icon: 'quiz', run: function () { jump('faq'); } }
@@ -2318,7 +2327,7 @@
   /* ---------- click feel: soft synthesized sounds + a small press-pop ---------- */
   var Feel = (function () {
     var ctx = null, on = true, SEL = '.btn, .icon-btn, .tile, .live-item, .toplinks a, .toplinks .tl-act, .chip, .card-btn, .bulb, .xbtn, .pal-item, .pause, .tag.btn, .org-more, .orgn';
-    try { on = localStorage.getItem('jb-sound') !== 'off'; } catch (e) {}
+    on = false; try { on = localStorage.getItem('jb-sound') === 'on'; } catch (e) {}   /* off until the visitor turns it on */
     function ensure() {
       if (!ctx) {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;

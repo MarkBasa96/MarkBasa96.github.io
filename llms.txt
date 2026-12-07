@@ -1,17 +1,18 @@
 # Joemark Basa
 
-> AI automation specialist and technical virtual assistant in Davao City, Philippines. He builds workflows that run themselves, so teams stop copy-pasting. Open to part-time and project work.
+> Technical virtual assistant and AI automation builder in Davao City, Philippines (UTC+8). He runs inbox, calendar and team operations and builds n8n and Power Automate workflows so teams stop copy-pasting. Available now for part-time and project work.
 
-Imagine your Monday without the copy-pasting. Your inbox sorts itself, your tracker updates on its own, and the right person gets pinged at the right moment. Joemark builds the automations behind that, tests them until they break, and leaves a simple guide (SOP) so your team can run them without him.
+Joemark handles inboxes, calendars, trackers and team ops, then automates the parts that repeat. Every build ships with a written SOP so the team can run it without him.
 
 ## Facts
-- 5+ years of remote operations and support
-- 20+ workflow automations shipped
-- An AI email workflow took a priority email from 20 minutes to about 3
-- Tools: n8n (self-hosted), Power Automate, Make, Zapier, Claude Code, Claude, ChatGPT, Gemini, Microsoft 365 (Teams, Outlook, SharePoint, Excel, Word, PowerPoint), Google Workspace (Drive, Gmail, Docs, Sheets, Slides, Forms, Apps Script), Asana, Airtable
-- Core skills: Team Leadership, Workflow Automation, AI-Assisted Workflows, Prompt Engineering, Quality Assurance, Customer Support, Project Coordination, Administrative Support, E-Learning
-- Based in Davao City, Philippines (UTC+8), works remotely with any timezone
-- The photos and clips on the site are AI-generated from his likeness
+- 5+ years in operations and support; led a team of 4 VAs on 300+ requests a month
+- 15+ Power Automate flows running in production
+- Case study: an AI email workflow (Outlook + PDF -> AI summary -> Excel tracker -> Teams alert) took a priority email from about 20 minutes to 2-3
+- Builds n8n workflows with webhook triggers, HTTP Request / API calls, error alerts and retries
+- Tools: n8n (self-hosted), Power Automate, Claude Code, Claude, ChatGPT, Gemini, Microsoft 365 (Teams, Outlook, SharePoint, Excel, Word, PowerPoint), Google Workspace (Drive, Gmail, Docs, Sheets, Slides, Forms, Apps Script), Asana, Airtable, LOXO CRM. Familiar with Make, Zapier and GoHighLevel, no shipped builds in them yet
+- Core skills: Executive inbox & calendar, Power Automate & n8n, Webhooks & API calls, SOPs & documentation, Team lead & QA, Microsoft 365 / Google Workspace, CRM & data tracking
+- Availability: part-time, 20-30 hours a week; based in Davao City, Philippines (UTC+8), overlaps US evenings and UK mornings
+- The photos and clips on the site are AI-enhanced from his likeness; it is really him on a call
 
 ## How he works
 Every job goes through the same five steps: map the process, build the smallest working version in n8n or Power Automate, test it until it breaks, then hand it over with a written SOP.
@@ -37,4 +38,4 @@ Every job goes through the same five steps: map the process, build the smallest 
 
 ## Site
 - Home: https://markbasa96.github.io/
-- Sections (tabs on the home page): Work, How I work, Second brain, Experience, Toolbox, Team, Pricing, Contact, FAQ
+- Sections (tabs): Home, Experience, Work, How I work, Toolbox, Pricing, Contact, FAQ. Off the clock: My AI team, Second brain, Cat game

@@ -2,28 +2,30 @@
 
 **Live site: https://markbasa96.github.io**
 
-My own portfolio, résumé and contact page in one. It is built like a workflow canvas: every part of the page is a node, and a "Run workflow" button walks you through them one by one.
+My portfolio, résumé, pricing and contact page in one, set up for hiring me as a **Technical Virtual Assistant** with AI automation (n8n, Power Automate). It is built like a workflow canvas: every part of the page is a node, and a "Run workflow" button walks you through them one by one.
 
 | Home (light) | Home (dark) |
 |---|---|
 | ![Home, light theme](docs/screenshots/home-desktop-light.png) | ![Home, dark theme](docs/screenshots/home-desktop-dark.png) |
 
-| Work | Team (phone) | Home (phone) |
-|---|---|---|
-| ![Work tab, dark theme](docs/screenshots/work-desktop-dark.png) | ![Team tab on a phone: the pixel agents sit, read, walk and play under Joe's photo](docs/screenshots/team-phone-light.png) | ![Home on a phone](docs/screenshots/home-phone-light.png) |
+| Pricing | Work | Team (phone) | Home (phone) |
+|---|---|---|---|
+| ![Pricing tab: monthly support, automation builds, hourly and care plan](docs/screenshots/pricing-desktop-light.png) | ![Work tab, dark theme](docs/screenshots/work-desktop-dark.png) | ![Team tab on a phone: the pixel agents sit, read, walk and play under Joe's photo](docs/screenshots/team-phone-light.png) | ![Home on a phone](docs/screenshots/home-phone-light.png) |
 
 ## What is on it
 
-- **Home** with a short pitch, three headline numbers, what I can do for you, and my live apps.
+- **Home**: my name, role and availability first, then three numbers you can check against my timeline, Résumé and Book a call. Below that, a case study (the priority email workflow, 20 → 2–3 minutes), a "Work with me" block (hours, time zone, start date), what I can do for you, and my live apps.
+- **Pricing**: introductory 2026 rates in three groups (monthly support, fixed-price automation builds, hourly and a care plan), plus payment terms.
 - **Work**: live projects with details, filters, and a private "in the lab" list.
 - **How I work**: the five steps every job goes through, drawn as a small workflow.
 - **Second brain**: a 3D graph of the note titles in my Obsidian vault (titles only).
-- **Experience**, **Toolbox** (every tool as a ball you can throw), and **Contact** with an FAQ.
-- **Team**: my AI agents as living pixel characters. They walk, read, nap, play cards and catch, show off their signature moves, and sometimes walk up to whisper to my photo, which watches them and reacts. Drag one to carry it; let go and it drops with a pixel dust puff. Tap one to see what it does. During a Run they line up as an org chart.
+- **Experience** (second in the menu), **Toolbox** (every tool as a ball you can throw), and **Contact** with an FAQ.
+- **Off the clock** (bottom of the menu): **My AI team**, the second brain and the cat game.
+- **My AI team**: my AI agents as living pixel characters. They walk, read, nap, play cards and catch, show off their signature moves, and sometimes walk up to whisper to my photo, which watches them and reacts. Drag one to carry it; let go and it drops with a pixel dust puff. Tap one to see what it does. During a Run they line up as an org chart.
 - **MindMiners** and my other live apps, as cards and app icons.
 - **Book a call** opens my Google Calendar booking page.
 - A portrait that follows your cursor, a light switch that puts me to sleep, a pixel cat called Demi, and a small cat game.
-- Light and dark theme, phone layout with a menu drawer and pull to refresh, keyboard search (`Ctrl K`), soft click and hover sounds with a mute button. Reduced-motion settings are respected.
+- Light and dark theme, phone layout with a menu drawer and pull to refresh, keyboard search (`Ctrl K`), soft click and hover sounds (off until you turn them on). Reduced-motion settings are respected.
 
 ## How it is built
 

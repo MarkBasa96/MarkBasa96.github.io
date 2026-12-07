@@ -1,24 +1,24 @@
 {
   "name": "Joemark Basa",
-  "title": "AI Automation Specialist & Technical Virtual Assistant",
+  "title": "Technical Virtual Assistant & AI Automation (n8n, Power Automate)",
   "location": "Davao City, Philippines",
-  "location_note": "Remote, works with any timezone",
+  "location_note": "UTC+8, overlaps US evenings and UK mornings",
   "email": "joemarkloarbasa96@gmail.com",
-  "headline": "Turning repetitive work into workflows that run themselves.",
-  "sub": "Imagine your Monday without the copy-pasting. Your inbox sorts itself, your tracker updates on its own, and the right person gets pinged at the right moment. I build the automations behind that, test them until they break, and leave you a simple guide so your team can run them without me. You get your hours back, and the human side of the work stays in charge.",
-  "status": "Open to part-time & project work",
+  "headline": "I take the repetitive work off your plate and turn it into workflows that run on their own.",
+  "sub": "I handle inboxes, calendars, trackers and team ops, then automate the parts that repeat. Every build ships with a written SOP so your team can run it without me.",
+  "status": "Available now · part-time & project work",
   "stats": [
     {
-      "value": "5+ yrs",
-      "label": "remote ops & support"
-    },
-    {
-      "value": "20+",
-      "label": "workflow automations shipped"
-    },
-    {
       "value": "20 → 3 min",
-      "label": "per priority email after automation"
+      "label": "per priority email, after my Power Automate workflow"
+    },
+    {
+      "value": "15+",
+      "label": "Power Automate flows running in production"
+    },
+    {
+      "value": "4 VAs",
+      "label": "led on 300+ requests a month"
     }
   ],
   "links": {
@@ -251,13 +251,13 @@
           "name": "Make",
           "img": "assets/tools/make.svg",
           "what": "A visual automation platform (formerly Integromat) for connecting web apps with drag-and-drop scenarios.",
-          "use": "For clients already on Make, I build and fix scenarios the same way I build in n8n."
+          "use": "I haven't shipped a Make build yet. It uses the same trigger-and-action logic I build every day in n8n, so I can pick up and fix existing scenarios."
         },
         {
           "name": "Zapier",
           "img": "assets/tools/zapier.svg",
           "what": "The best-known no-code tool for linking apps: when something happens in one app, do something in another.",
-          "use": "For quick app-to-app hand-offs on teams already using it."
+          "use": "I haven't shipped a Zapier build yet. It uses the same trigger-and-action logic I build every day in n8n and Power Automate, so I can work with Zaps a team already has."
         }
       ]
     },
@@ -421,7 +421,7 @@
           "name": "GoHighLevel",
           "img": "assets/tools/gohighlevel.png",
           "what": "An all-in-one CRM and marketing platform for agencies.",
-          "use": "CRM pipelines, and setting up AI voice receptionists."
+          "use": "I know my way around the CRM and its pipelines, but I haven't shipped a client build in it yet."
         },
         {
           "name": "LOXO CRM",
@@ -599,7 +599,7 @@
       ]
     },
     "team": {
-      "title": "The team",
+      "title": "My AI team. Nothing ships without my approval.",
       "agents": [
         {
           "name": "Levi",
@@ -828,15 +828,13 @@
     }
   },
   "core_skills": [
-    "Team Leadership",
-    "Workflow Automation",
-    "AI-Assisted Workflows",
-    "Prompt Engineering",
-    "Quality Assurance",
-    "Customer Support",
-    "Project Coordination",
-    "Administrative Support",
-    "E-Learning"
+    "Executive inbox & calendar",
+    "Power Automate & n8n",
+    "Webhooks & API calls",
+    "SOPs & documentation",
+    "Team lead & QA",
+    "Microsoft 365 · Google Workspace",
+    "CRM & data tracking"
   ],
   "pricing": {
     "label": "Introductory 2026 rates, in US dollars",
@@ -970,5 +968,69 @@
       "Payment by Wise, Payoneer or PayPal.",
       "First 2 automation clients get 10% off in exchange for a short testimonial."
     ]
-  }
+  },
+  "photo_note": "AI-enhanced portrait of me. Same face on a call.",
+  "case_study": {
+    "title": "Priority email workflow",
+    "tool": "Power Automate",
+    "problem": "Urgent requests came in as emails with PDF attachments. Each one took about 20 minutes to read, log and pass to the right person.",
+    "steps": [
+      {
+        "type": "Trigger",
+        "text": "Outlook email + PDF arrives"
+      },
+      {
+        "type": "AI step",
+        "text": "Reads and summarises it"
+      },
+      {
+        "type": "Log",
+        "text": "Adds a row to the Excel tracker"
+      },
+      {
+        "type": "Alert",
+        "text": "Pings the right person on Teams"
+      }
+    ],
+    "results": [
+      {
+        "value": "20 → 2–3 min",
+        "label": "per request"
+      },
+      {
+        "value": "Power Automate",
+        "label": "Outlook · Excel · Teams"
+      },
+      {
+        "value": "SOP",
+        "label": "handed to the team"
+      }
+    ]
+  },
+  "work_terms": [
+    {
+      "label": "Availability",
+      "value": "Part-time, 20–30 hrs a week"
+    },
+    {
+      "label": "Time zone",
+      "value": "UTC+8, overlaps US evenings and UK mornings"
+    },
+    {
+      "label": "Start",
+      "value": "Available now"
+    },
+    {
+      "label": "Replies",
+      "value": "Within a day"
+    },
+    {
+      "label": "Handoff",
+      "value": "Written SOP with every build"
+    },
+    {
+      "label": "First step",
+      "value": "Free 20-minute call"
+    }
+  ]
 }
