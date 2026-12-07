@@ -345,7 +345,9 @@
     if ((m.does || []).length) body += '<section class="rsec"><h3>What ' + (id === 'joe' ? 'I do' : 'they do') + '</h3><ul class="rlist">' + m.does.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></section>';
     if (m.when) body += '<section class="rsec"><h3>' + (id === 'joe' ? 'When I step in' : 'When I call on them') + '</h3><p>' + esc(m.when) + '</p></section>';
     if (m.never) body += '<section class="rsec"><h3>What ' + (id === 'joe' ? 'I keep' : 'they never do') + '</h3><p>' + esc(m.never) + '</p></section>';
+    if (id !== 'joe') body = '<figure class="ag-pov"><img src="assets/office/pov/' + esc(id) + '.webp" alt="' + esc(g.name) + '’s desk, seen from their chair" decoding="async"><figcaption class="mono">' + esc(g.name) + '’s desk · their view</figcaption></figure>' + body;
     $('#dag-body').innerHTML = body; $('#dag-body').scrollTop = 0;
+    var pv = $('.ag-pov img', $('#dag-body')); if (pv) pv.addEventListener('error', function () { pv.parentNode.remove(); });
     openDlg($('#dlg-agent'), opener);
   }
 
@@ -572,8 +574,8 @@
     var crew = [[T.raphael, 'raphael'], [T.jarvis, 'jarvis']].concat(T.agents.map(function (a) { return [a, a.name.toLowerCase()]; }));
     var ht = '<div class="oc-team"><h2 class="team-h">' + esc(T.title) + '</h2>' +
       '<div class="team-free"><button class="team-joe" type="button" data-agent="joe" aria-label="About ' + esc(T.joe.name) + '"><img src="' + esc(T.joe.img) + '" alt="" width="120" height="120" decoding="async"><span class="tj-name mono">' + esc(T.joe.name) + '</span></button>' +
-      '<p class="yard-hint mono">Tap anyone to see what they do</p>' +
-      '<div class="yard" id="yard">' + crew.map(function (c) {
+      '<div class="yard-bar"><p class="yard-hint mono">Tap anyone to see what they do</p><button class="of-toggle mono" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Open floor</span></button></div>' +
+      '<div class="yard-scroll"><div class="yard" id="yard">' + crew.map(function (c) { return '<img class="of-desk" data-desk="' + esc(c[1]) + '" src="assets/office/desk.webp" alt="" aria-hidden="true" draggable="false">'; }).join('') + crew.map(function (c) {
         var a = c[0], id = c[1];
         var key = esc(a.sprite || id), src = 'assets/team/' + key + '-front.webp';
         return '<button class="walker" type="button" data-agent="' + esc(id) + '" data-key="' + key + '" aria-label="' + esc(a.name) + ': ' + esc(a.role) + '"><span class="wk-body">' +
@@ -581,7 +583,7 @@
           '<span class="wk-side"><img class="wk-s1" src="assets/team/' + key + '-side1.webp" alt="" draggable="false" decoding="async"><img class="wk-s2" src="assets/team/' + key + '-side2.webp" alt="" draggable="false" decoding="async"></span>' +
           '<span class="wk-back"><img class="wk-b1" alt="" draggable="false" decoding="async"><img class="wk-b2" alt="" draggable="false" decoding="async"></span><span class="wk-pose"></span>' +
           '</span><i class="wk-shadow" aria-hidden="true"></i></button>';
-      }).join('') + '</div></div>' +
+      }).join('') + '</div></div></div>' +
       '<div class="org" id="org"><svg class="org-wires" aria-hidden="true"></svg><span class="peer-tag mono" hidden>peer</span>' +
       '<div class="org-row org-r0">' + orgNode(T.joe, 'joe') + '</div>' +
       '<div class="org-row org-r1"><div class="org-c2">' + orgNode(T.raphael, 'raphael') + '</div><div class="org-c3">' + orgNode(T.jarvis, 'jarvis') + '</div></div>' +
@@ -589,6 +591,7 @@
       '<div class="org-row org-r3">' + depts.map(function (a) { var id = a.name.toLowerCase(); return '<div class="dept"><span class="dept-label mono">' + esc(a.dept) + '</span>' + orgNode(a, id) + '</div>'; }).join('') + '</div></div></div>';
     tb.innerHTML = ht;
     Yard.init($('#yard')); JoeCam.init($('.team-joe img', tb));
+    var tg = $('.of-toggle', tb); if (tg) { tg.addEventListener('click', function () { Yard.setOffice(!Yard.isOffice()); }); var on = Yard.isOffice(); tg.setAttribute('aria-pressed', String(on)); $('span', tg).textContent = on ? 'Open floor' : 'Office view'; }
     if (orgRO) orgRO.disconnect();
     if ('ResizeObserver' in window) { orgRO = new ResizeObserver(layoutOrg); orgRO.observe($('#org')); }
   }
@@ -614,6 +617,35 @@
     var SIDEP = { whisper: 1, throw: 1, act1: 1, act2: 1, act3: 1, sheathe: 1 };            /* side-type frames face RIGHT; the code mirrors them */
     var ACTOK = { levi: ['act1', 'act2', 'act3'], kenshin: ['act1', 'act2', 'sheathe'], senku: ['act1', 'act2'], erina: ['act1', 'act2'], rohan: ['act1', 'act2'] };
     var drag = null, swallow = 0, lastPtr = -1e9, gossipT = 0, sigAt = -1e9, sigGap = 6, asideT = 0, S = 3;
+    /* ---------- office mode (2026-12-07): a pixel office, a desk per agent, errands around the room ---------- */
+    var OFF = false, OFF_AR = 1584 / 672, FLOOR = .55;
+    var HOME = { kenshin: [.11, .76], senku: [.28, .76], raphael: [.45, .76], jarvis: [.59, .76], levi: [.74, .76], nami: [.19, .97], rohan: [.39, .97], erina: [.59, .97], kuroko: [.79, .97] };
+    var SPOTS = [{ at: [.79, .62], act: 'coffee' }, { at: [.895, .645], act: 'nap' }, { at: [.24, .61], act: 'read' }, { at: [.09, .61], act: 'notes', who: 'kenshin' }, { at: [.57, .61], act: 'notes', who: 'levi' }, { at: [.40, .61], act: 'phone' }];
+    var desks = {};
+    function feetTo(w, f) { return { x: clampX(w, f[0] * W() - bw(w) / 2), y: Math.max(0, Math.min(H() - bh(w) - 2, f[1] * H() - w.bH)) }; }
+    function goTo(w, f, act, dur, home) { var p = feetTo(w, f); w.friend = null; w.blocked = 0; w.via = null; w.detours = 0; w.pk = null; w.tx = p.x; w.ty = p.y; w.goal = { act: act, dur: dur, home: !!home }; w.speed = rnd(34, 46); setState(w, 'walk'); }
+    function offDecide(w) {   /* mostly at the desk, sometimes an errand; chats and games still happen */
+      var r = Math.random();
+      if (r < .46 && HOME[w.id]) { goTo(w, HOME[w.id], 'type', [16, 32], true); return true; }
+      if (r < .72) {
+        var list = SPOTS.filter(function (sp) { return (!sp.who || sp.who === w.id) && !ws.some(function (o) { return o !== w && o.spot === sp; }); });
+        if (list.length) { var sp = list[Math.floor(Math.random() * list.length)]; goTo(w, sp.at, sp.act, [5, 10]); w.spot = sp; return true; }
+      }
+      return false;
+    }
+    function layoutDesks() {
+      var h = (ws[0] && ws[0].bH) || 120, dw = Math.round(h * 140 / 240);
+      Object.keys(desks).forEach(function (id) { var f = HOME[id], d = desks[id]; if (!f) return; var top = Math.round(f[1] * H() - h);
+        d.style.height = h + 'px'; d.style.width = dw + 'px'; d.style.transform = 'translate(' + Math.round(f[0] * W() - dw / 2) + 'px,' + top + 'px)'; d.style.zIndex = top + 9; });
+    }
+    function deskSync() { ws.forEach(function (w) { var d = desks[w.id]; if (d) d.classList.toggle('busy', !!(w.home && w.st === 'act' && w.a && w.a.name === 'type')); }); }
+    function setOffice(on) {
+      OFF = !!on; if (!box) return; box.classList.toggle('office', OFF);
+      try { localStorage.setItem('jb-office', OFF ? 'on' : 'off'); } catch (e) {}
+      var t = document.querySelector('.of-toggle'); if (t) { t.setAttribute('aria-pressed', String(OFF)); t.querySelector('span').textContent = OFF ? 'Open floor' : 'Office view'; }
+      if (!OFF) { box.style.width = ''; box.style.removeProperty('--ofh'); }
+      if (box.offsetParent) { stop(); fitYard(); scatter(); wake(); }
+    }
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function W() { return box.clientWidth; }
     function H() { return box.clientHeight; }
@@ -621,7 +653,7 @@
     function bh(w) { return w.el.offsetHeight || 80; }
     function phone() { return phoneMQ.matches; }
     function clampX(w, x) { return Math.max(0, Math.min(W() - bw(w), x)); }
-    function clampY(w, y) { return Math.max(6, Math.min(H() - bh(w) - 2, y)); }
+    function clampY(w, y) { var lo = OFF ? H() * FLOOR - bh(w) : 6; return Math.max(lo, Math.min(H() - bh(w) - 2, y)); }
     function place(w) {
       w.el.style.transform = 'translate(' + w.x.toFixed(1) + 'px,' + w.y.toFixed(1) + 'px)';
       w.el.style.zIndex = (w.st === 'held' || w.st === 'fall') ? 9000 : Math.round(w.y) + 10;
@@ -641,7 +673,8 @@
       });
     }
     function spot(w) {
-      for (var i = 0; i < 24; i++) { var x = clampX(w, rnd(0, W())), y = clampY(w, rnd(0, H())); if (!taken(w, x, y)) { w.tx = x; w.ty = y; return; } }
+      w.goal = null;
+      for (var i = 0; i < 24; i++) { var x = clampX(w, rnd(0, W())), y = clampY(w, OFF ? rnd(H() * FLOOR - bh(w), H()) : rnd(0, H())); if (!taken(w, x, y)) { w.tx = x; w.ty = y; return; } }
       w.tx = w.x; w.ty = w.y;   /* nowhere free right now: stay put */
     }
 
@@ -805,6 +838,8 @@
       return roomAhead(w, dirTo(w), .9 * w.bH);
     }
     function decide(w) {   /* an idle wait ran out: roll what to do next (weights from the plan) */
+      w.spot = null; w.home = false;
+      if (OFF && offDecide(w)) return;
       var pool = [['walk', 30], ['chat', 15], ['solo', 32], ['pair', 15], ['sig', 8]];
       while (pool.length) {
         var sum = 0; pool.forEach(function (p) { sum += p[1]; });
@@ -847,7 +882,7 @@
     function trySolo(w) {
       if (doing() >= maxDo()) return false;
       var okp = performance.now() - lastPtr < K.waveWindow;
-      var list = SOLO.filter(function (n) { return n !== w.lastAct && (n !== 'wave' || okp); });
+      var list = SOLO.filter(function (n) { return n !== w.lastAct && (n !== 'wave' || okp) && !(OFF && (n === 'type' || n === 'notes')); });
       if (!roomAhead(w, dirTo(w), GAP)) return false;
       startSolo(w, list[Math.floor(Math.random() * list.length)]); return true;
     }
@@ -1230,6 +1265,7 @@
       }
       var dx = w.tx - w.x, dy = w.ty - w.y, d = Math.hypot(dx, dy);
       if (d < 1.5) {
+        if (w.goal) { var gl = w.goal; w.goal = null; w.home = gl.home; face(w, 0); startSolo(w, gl.act); w.a.dur = rnd(gl.dur[0], gl.dur[1]) * 1000; return; }
         if (w.gos) { beginWhisper(w); return; }
         f = w.friend;
         if (f) {
@@ -1257,6 +1293,7 @@
       place(w);
     }
     function director(dt) {
+      if (OFF) return;
       gossipT -= dt;
       if (gossipT <= 0) { var g2 = phone() ? K.gossipNPhone : K.gossipN; gossipT = startGossip() ? rnd(g2[0], g2[1]) : 6; }
     }
@@ -1266,6 +1303,7 @@
       clearFx(); g = go;
       director(dt);
       ws.forEach(function (w) { step(w, dt); });
+      if (OFF) deskSync();
       drawParticles(dt);
       raf = requestAnimationFrame(frame);
     }
@@ -1286,8 +1324,14 @@
       if (!box) return;
       if (root.classList.contains('fit-tab')) { var h = Math.max(170, fitSpace(box, 6)); box.style.height = h + 'px'; box.classList.toggle('compact', h < 330); }
       else { box.style.height = ''; box.classList.remove('compact'); }
+      if (OFF) {
+        var cw = box.parentElement.clientWidth, h0 = box.clientHeight;
+        if (!phone()) { h0 = Math.min(h0, Math.floor(cw / OFF_AR)); box.style.height = h0 + 'px'; }
+        box.style.width = Math.round(h0 * OFF_AR) + 'px'; box.style.setProperty('--ofh', Math.round(h0 * .3) + 'px');
+      }
       var w0 = ws[0]; if (w0 && w0.el.offsetWidth) { SX = w0.el.offsetWidth + 2; SY = Math.round(w0.el.offsetHeight * .85); GAP = SX + 4; }
       ws.forEach(function (w) { w.bH = w.body.offsetHeight || 84; });
+      if (OFF) layoutDesks();
       fxSize();
     }
     function scatter() {
@@ -1297,8 +1341,11 @@
         var c = i % cols, r = Math.floor(i / cols);
         w.x = clampX(w, (c + .5) * W() / cols - bw(w) / 2 + rnd(-10, 10));
         w.y = clampY(w, (r + .5) * H() / rows - bh(w) / 2 + rnd(-8, 8));
-        w.friend = w.host = w.gos = w.a = null; w.pk = null; clearView(w); setState(w, 'idle'); w.wait = rnd(.3, 3); place(w);
+        w.friend = w.host = w.gos = w.a = null; w.pk = null; w.goal = null; w.spot = null; w.home = false; clearView(w); setState(w, 'idle'); w.wait = rnd(.3, 3);
+        if (OFF && HOME[w.id]) { var p = feetTo(w, HOME[w.id]); w.x = p.x; w.y = p.y; w.home = true; startSolo(w, 'type'); w.a.dur = rnd(2, 18) * 1000; }
+        place(w);
       });
+      if (OFF) deskSync();
       gossipT = rnd(K.gossip1[0], K.gossip1[1]);
     }
     function focus() {   /* what Joe's photo should watch: held/falling > gossip > signature > pair > solo > a random walker */
@@ -1314,6 +1361,9 @@
           x: 0, y: 0, tx: 0, ty: 0, wait: 0, speed: 36, st: 'idle', friend: null, host: null, blocked: 0, fr: {}, bk: 0, view: null, bt: '', a: null, gos: null, pk: null, z: 0, bH: 84, lastAct: '', lastSig: -1e9, fd: 1 };
       });
       cu = mkCanvas('yard-fx-under'); co = mkCanvas('yard-fx-over'); box.insertBefore(cu, box.firstChild); box.appendChild(co);
+      desks = {}; $$('.of-desk', box).forEach(function (d) { desks[d.dataset.desk] = d; });
+      var pref = null; try { pref = localStorage.getItem('jb-office'); } catch (e) {}
+      OFF = pref !== 'off'; box.classList.toggle('office', OFF);
       box.addEventListener('pointerdown', onDown); box.addEventListener('pointermove', onMove);
       box.addEventListener('pointerup', onUp); box.addEventListener('pointercancel', onUp); box.addEventListener('lostpointercapture', onUp);
       box.addEventListener('click', onClickCap, true);
@@ -1330,7 +1380,7 @@
     window.addEventListener('resize', refit);
     new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-paused'] });
     try { reduceMQ.addEventListener('change', sync); } catch (e) { if (reduceMQ.addListener) reduceMQ.addListener(sync); }
-    return { init: init, wake: wake, stop: stop, refit: refit, focus: focus };
+    return { init: init, wake: wake, stop: stop, refit: refit, focus: focus, setOffice: setOffice, isOffice: function () { return OFF; } };
   })();
 
   /* Joe watches his team (Team tab photo only): two stacked layers crossfade. Watching is the default; he smiles now and then,

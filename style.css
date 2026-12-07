@@ -1814,3 +1814,30 @@ html.running:not(.run-paused) .tabpanel.on .tile-go, html.running:not(.run-pause
 }
 /* Team tab: title centered over Joe's photo and the crew (Joe 2026-12-07) */
 .oc-team .team-h { text-align: center; text-wrap: balance; }
+
+/* ================= My AI team: the pixel office (2026-12-07) ================= */
+.yard-bar { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; width: 100%; }
+.of-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+.of-toggle .ic { width: 13px; height: 13px; }
+.of-toggle:hover { border-color: var(--wire); }
+.of-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.yard-scroll { width: 100%; display: flex; justify-content: center; }
+.of-desk { display: none; position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; user-select: none; }
+.yard.office { background: #0f1424 url(assets/office/office.webp) center / 100% 100% no-repeat; border-radius: 14px; border: 1px solid var(--line); image-rendering: pixelated; flex: none; box-shadow: var(--shadow); }
+.yard.office .of-desk { display: block; }
+.yard.office .of-desk.busy { visibility: hidden; }
+.yard.office .walker { width: calc(var(--ofh, 120px) * .86); }
+.yard.office .wk-body { height: var(--ofh, 120px); }
+.yard.office .wk-shadow { width: calc(var(--ofh, 120px) * .5); }
+@media (max-width: 959px) {
+  .yard-scroll { justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .yard-scroll:has(.yard.office) { padding-bottom: 4px; }
+}
+/* agent card: their desk, from their chair (Flow close-ups, 2026-12-07) */
+.ag-pov { margin: 0 0 4px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0f1424; position: relative; }
+.ag-pov img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; image-rendering: pixelated; }
+.ag-pov figcaption { position: absolute; left: 10px; bottom: 8px; font-size: 10.5px; letter-spacing: .04em; color: #eef2ff; background: rgba(8, 10, 16, .6); padding: 3px 8px; border-radius: 999px; }
+.ag-pov { overflow: visible; min-height: max-content; }
+.ag-pov img { border-radius: 11px; }
+#dag-body { display: block; }
+#dag-body > * + * { margin-top: 14px; }

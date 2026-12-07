@@ -21,6 +21,7 @@ My portfolio, résumé, pricing and contact page in one, set up for hiring me as
 - **Second brain**: a 3D graph of the note titles in my Obsidian vault (titles only).
 - **Experience** (second in the menu), **Toolbox** (every tool as a ball you can throw), and **Contact** with an FAQ.
 - **Off the clock** (bottom of the menu): **My AI team**, the second brain and the cat game.
+- **The AI office** (My AI team tab, default view): a pixel office generated in Google Flow (server racks, library, night-city window, whiteboard, coffee nook, couch). Every agent has a home desk and spends most of the time there; between stints they get coffee, nap on the couch, read at the library, Kenshin checks the servers and Levi works the whiteboard. Empty desks stay in place while their owner is away. Tap anyone to open their card with a Flow close-up of their own workstation, seen from their chair. A small toggle switches back to the open floor. On phones the office scrolls sideways.
 - **My AI team**: my AI agents as living pixel characters. They walk, read, nap, play cards and catch, show off their signature moves, and sometimes walk up to whisper to my photo, which watches them and reacts. Drag one to carry it; let go and it drops with a pixel dust puff. Tap one to see what it does. During a Run they line up as an org chart.
 - **MindMiners** and my other live apps, as cards and app icons.
 - **Book a call** opens my Google Calendar booking page.
@@ -42,6 +43,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no package manager.
 | `brain.js` | The 3D second-brain graph (three.js, loaded from `assets/brain/`) |
 | `game.js` | The cat mini game |
 | `bgnet.js` | The drifting node-network background, brighter while Run this page plays |
+| `assets/office/` | Office background, the empty desk sprite, and `pov/<agent>.webp` workstation close-ups |
 | `raphael.js` | Raphael: full-screen pretend assistant, node-network background, one-line-at-a-time reveal |
 | `data/projects.json` | Every project card |
 | `data/profile.json` | Name, text, stats, experience, toolbox, team |
