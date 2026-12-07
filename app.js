@@ -1437,7 +1437,7 @@
 
   function renderAll() {
     if (window.__JBRun) window.__JBRun.stop();
-    renderHero(); renderFilters(); renderProjects(); renderTimeline(); renderTools(); renderOffClock(); renderContact(); renderShowcase();
+    renderHero(); renderFilters(); renderProjects(); renderTimeline(); renderTools(); renderOffClock(); renderContact(); renderShowcase(); renderPricing();
     buildFlow();
     linkBooking();
     setChips(); layoutAll(); armDraw(); armFlowDraw();
@@ -1479,7 +1479,7 @@
   }
   function openResume() { window.open(P().resume_url, '_blank', 'noopener'); }
   /* ---------- tabs: one page at a time, like a sidebar app ---------- */
-  var TABS = ['home', 'work', 'how', 'brain', 'experience', 'toolbox', 'team', 'contact', 'faq'];
+  var TABS = ['home', 'work', 'how', 'brain', 'experience', 'toolbox', 'team', 'pricing', 'contact', 'faq'];
   var RUN_TABS = ['work', 'how', 'experience', 'team'];   /* tabs that get a Run workflow button */
   function runAvail(name) { root.classList.toggle('no-run', RUN_TABS.indexOf(name) < 0); }
   runAvail('home');
@@ -1570,6 +1570,27 @@
     e.preventDefault(); jump(id);
   });
   window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (id && tabOf(id)) jump(id); });
+
+  /* ---------- pricing: three groups (monthly, builds, hourly), three tiers each ---------- */
+  var priceGroup = 0;
+  function renderPricing() {
+    var pr = P().pricing, tabs = $('#ptabs'); if (!pr || !tabs) return;
+    setText('price-label', pr.label); setText('price-intro', pr.intro);
+    tabs.innerHTML = pr.groups.map(function (g, i) {
+      return '<button type="button" class="chip" data-pgroup="' + i + '" aria-pressed="' + (i === priceGroup) + '">' + esc(g.label) + '</button>';
+    }).join('');
+    var g = pr.groups[priceGroup] || pr.groups[0];
+    $('#tiers').innerHTML = g.tiers.map(function (t) {
+      return '<div class="node tier' + (t.popular ? ' pop' : '') + '">' + (t.popular ? '<span class="tier-tag mono">Most picked</span>' : '') +
+        '<h3>' + esc(t.name) + '</h3><p class="tier-price"><b>' + esc(t.price) + '</b> <span>' + esc(t.per || '') + '</span></p>' +
+        '<p class="tier-blurb">' + esc(t.blurb) + '</p><ul>' + t.items.map(function (x) { return '<li>' + ic('check') + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul></div>';
+    }).join('');
+    $('#pterms').innerHTML = (pr.terms || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-pgroup]'); if (!b) return;
+    priceGroup = +b.dataset.pgroup; renderPricing();
+  });
 
   /* ---------- home showcase ---------- */
   function renderShowcase() {
@@ -2154,6 +2175,7 @@
       { g: 'Pages', label: 'Experience', icon: 'briefcase', run: function () { jump('experience'); } },
       { g: 'Pages', label: 'Toolbox', icon: 'spark', run: function () { jump('toolbox'); } },
       { g: 'Pages', label: 'Team', icon: 'bot', run: function () { jump('team'); } },
+      { g: 'Pages', label: 'Pricing', icon: 'wallet', run: function () { jump('pricing'); } },
       { g: 'Pages', label: 'Contact', icon: 'mail', run: function () { jump('contact'); } },
       { g: 'Pages', label: 'FAQ', icon: 'quiz', run: function () { jump('faq'); } }
     ].filter(Boolean);

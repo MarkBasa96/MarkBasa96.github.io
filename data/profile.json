@@ -837,5 +837,138 @@
     "Project Coordination",
     "Administrative Support",
     "E-Learning"
-  ]
+  ],
+  "pricing": {
+    "label": "Introductory 2026 rates, in US dollars",
+    "intro": "Clear prices up front. Every job starts with a free 20-minute call, then a written scope and quote before any work begins.",
+    "groups": [
+      {
+        "id": "monthly",
+        "label": "Monthly support",
+        "tiers": [
+          {
+            "name": "Starter",
+            "price": "$300",
+            "per": "/ month",
+            "blurb": "20 hours a month, about 5 a week.",
+            "items": [
+              "Inbox, calendar and tracker upkeep",
+              "Small fixes to existing workflows",
+              "Weekly summary of what got done"
+            ]
+          },
+          {
+            "name": "Standard",
+            "price": "$560",
+            "per": "/ month",
+            "popular": true,
+            "blurb": "40 hours a month, about 10 a week.",
+            "items": [
+              "Everything in Starter",
+              "Team ops, QA and SOP writing",
+              "One small new automation a month"
+            ]
+          },
+          {
+            "name": "Part-time",
+            "price": "$1,040",
+            "per": "/ month",
+            "blurb": "80 hours a month, about 20 a week.",
+            "items": [
+              "Everything in Standard",
+              "Daily overlap hours you choose",
+              "Priority replies"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "builds",
+        "label": "Automation builds",
+        "tiers": [
+          {
+            "name": "Simple",
+            "price": "from $300",
+            "per": "one-off",
+            "blurb": "One workflow between 2 apps.",
+            "items": [
+              "Up to about 5 steps",
+              "Error alert if it fails",
+              "Short how-to doc",
+              "1 revision round, 3–4 days"
+            ]
+          },
+          {
+            "name": "Standard",
+            "price": "from $750",
+            "per": "one-off",
+            "popular": true,
+            "blurb": "Multi-step, 3–4 apps.",
+            "items": [
+              "Branching logic",
+              "Retries and failure alerts",
+              "Written SOP",
+              "2 revision rounds, about 7 days"
+            ]
+          },
+          {
+            "name": "Complex",
+            "price": "from $1,800",
+            "per": "one-off",
+            "blurb": "Several systems working together.",
+            "items": [
+              "Webhooks and API calls",
+              "Approval step on Teams or Telegram",
+              "Optional AI step and logging",
+              "Walkthrough call, 3 rounds, about 14 days"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hourly",
+        "label": "Hourly & care",
+        "tiers": [
+          {
+            "name": "Tech VA support",
+            "price": "$15",
+            "per": "/ hour",
+            "blurb": "Ops, admin and tool upkeep.",
+            "items": [
+              "Billed in 30-minute blocks",
+              "Time tracked and shared weekly"
+            ]
+          },
+          {
+            "name": "Automation work",
+            "price": "$25",
+            "per": "/ hour",
+            "blurb": "Builds, fixes and changes.",
+            "items": [
+              "For work outside a fixed quote",
+              "Extra revision rounds"
+            ]
+          },
+          {
+            "name": "Care plan",
+            "price": "$150",
+            "per": "/ month",
+            "blurb": "Keeps your workflows running.",
+            "items": [
+              "Monitoring for up to 3 workflows",
+              "Fixes when something breaks",
+              "Up to 4 hours of small changes"
+            ]
+          }
+        ]
+      }
+    ],
+    "terms": [
+      "50% to start, 50% on delivery.",
+      "30 days of free bug fixes after launch.",
+      "Software, hosting and API costs are paid by you directly.",
+      "Payment by Wise, Payoneer or PayPal.",
+      "First 2 automation clients get 10% off in exchange for a short testimonial."
+    ]
+  }
 }

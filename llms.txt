@@ -29,6 +29,7 @@ Every job goes through the same five steps: map the process, build the smallest 
 - [MindMiners](https://markbasa96.github.io/mindminers/): Browser party game: miners finish team tasks while hidden fakers sabotage them.
 
 ## Hire him
+- Pricing (introductory 2026, USD): $15/hr technical VA support, $25/hr automation work; monthly support $300 (20 h), $560 (40 h), $1,040 (80 h); automation builds from $300 (simple), $750 (standard), $1,800 (complex); care plan $150/month. Free 20-minute call and written quote first.
 - Book a 30-minute intro call (Google Meet): https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wBgkxoKQ36u0OIhRdIko0jJ1gWZiaR3CDmHuc2I2jw6BOSonihBfe0wbSD_92n2d9pPkH1HA7
 - Email: joemarkloarbasa96@gmail.com (usually replies within a day, Manila time)
 - LinkedIn: https://www.linkedin.com/in/joemark-basa/
@@ -36,4 +37,4 @@ Every job goes through the same five steps: map the process, build the smallest 
 
 ## Site
 - Home: https://markbasa96.github.io/
-- Sections (tabs on the home page): Work, How I work, Second brain, Experience, Toolbox, Team, Contact
+- Sections (tabs on the home page): Work, How I work, Second brain, Experience, Toolbox, Team, Pricing, Contact, FAQ

@@ -1570,3 +1570,23 @@ html.nav-open body, html.modal-lock body { min-height: 100vh; min-height: 100dvh
   html.bars-hide:not(.on-contact) .bottombar { opacity: 0; transform: translateY(105%); pointer-events: none; transition: transform .5s ease, opacity .5s ease; }
   html.bars-back:not(.on-contact) .bottombar { transition: transform .5s ease, opacity .5s ease; }
 }
+
+/* ================= pricing tab (2026-12-07) ================= */
+.ptabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 16px; }
+.tiers { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 720px) { .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tier { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; min-width: 0; }
+.tier.pop { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent), var(--shadow); }
+.tier-tag { align-self: flex-start; font-size: 11px; letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+.tier h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; }
+.tier-price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.tier-price b { font: 600 clamp(1.7rem, 4vw, 2.1rem)/1.05 var(--font); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tier-price span { color: var(--muted); font-size: .875rem; }
+.tier-blurb { color: var(--text); font-size: .9375rem; }
+.tier ul { list-style: none; display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.tier li { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: .9063rem; line-height: 1.45; }
+.tier li .ic { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--ok-ink); }
+.pfoot { display: grid; gap: 16px; margin-top: 18px; align-items: start; }
+@media (min-width: 880px) { .pfoot { grid-template-columns: minmax(0, 1fr) auto; } }
+.pterms { list-style: none; display: grid; gap: 4px; color: var(--muted); font-size: .875rem; max-width: 70ch; }
+.pterms li::before { content: "·"; margin-right: 8px; color: var(--accent-ink); font-weight: 700; }
