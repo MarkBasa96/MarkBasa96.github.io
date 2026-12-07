@@ -1799,3 +1799,11 @@ html.running .tabpanel.on .io::before, html.running .tabpanel.on .io::after { bo
 html.run-paused .tabpanel.on .node { animation-play-state: paused; }
 @keyframes run-glow { 50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--rc-a) 40%, transparent), 0 0 32px color-mix(in srgb, var(--rc-a) 32%, transparent); } }
 @media (prefers-reduced-motion: reduce) { html.running .tabpanel.on .node { animation: none; } }
+
+/* Run this page: depth-of-field — the active card stays sharp, everything else goes soft (Joe 2026-12-07) */
+.tabpanel .node, .bg-net { transition: filter .5s ease, opacity .5s ease, box-shadow .4s, border-color .4s; }
+html.running:not(.run-paused) .tabpanel.on .node:not(.lit):not(:has(.lit)) { filter: blur(1.8px) saturate(.9); opacity: .72; }
+html.running:not(.run-paused) .tabpanel.on .node.done:not(:has(.lit)) { filter: blur(1.2px); opacity: .82; }
+html.running:not(.run-paused) .bg-net { filter: blur(1.6px); }
+html.running:not(.run-paused) .tabpanel.on .tile-go, html.running:not(.run-paused) .tabpanel.on .filters { filter: blur(1.2px); opacity: .7; }
+@media (prefers-reduced-motion: reduce) { html.running .tabpanel.on .node, html.running .bg-net { filter: none !important; opacity: 1 !important; } }
