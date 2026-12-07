@@ -345,7 +345,8 @@
     if ((m.does || []).length) body += '<section class="rsec"><h3>What ' + (id === 'joe' ? 'I do' : 'they do') + '</h3><ul class="rlist">' + m.does.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></section>';
     if (m.when) body += '<section class="rsec"><h3>' + (id === 'joe' ? 'When I step in' : 'When I call on them') + '</h3><p>' + esc(m.when) + '</p></section>';
     if (m.never) body += '<section class="rsec"><h3>What ' + (id === 'joe' ? 'I keep' : 'they never do') + '</h3><p>' + esc(m.never) + '</p></section>';
-    if (id !== 'joe') body = '<figure class="ag-pov"><img src="assets/office/pov/' + esc(id) + '.webp" alt="' + esc(g.name) + '’s desk, seen from their chair" decoding="async"><figcaption class="mono">' + esc(g.name) + '’s desk · their view</figcaption></figure>' + body;
+    var now = id !== 'joe' && Yard.doing ? Yard.doing(id) : '';   /* the line their speech bubble is on (or one of their scripted lines) */
+    if (id !== 'joe') body = '<figure class="ag-pov"><img src="assets/office/pov/' + esc(id) + '.webp" alt="' + esc(g.name) + '’s desk, seen from their chair" decoding="async"><figcaption class="mono">' + esc(g.name) + '’s desk · ' + (now ? 'right now: ' + esc(now) : 'their view') + '</figcaption></figure>' + body;
     $('#dag-body').innerHTML = body; $('#dag-body').scrollTop = 0;
     var pv = $('.ag-pov img', $('#dag-body')); if (pv) pv.addEventListener('error', function () { pv.parentNode.remove(); });
     openDlg($('#dlg-agent'), opener);
@@ -574,7 +575,7 @@
     var crew = [[T.raphael, 'raphael'], [T.jarvis, 'jarvis']].concat(T.agents.map(function (a) { return [a, a.name.toLowerCase()]; }));
     var ht = '<div class="oc-team"><h2 class="team-h">' + esc(T.title) + '</h2>' +
       '<div class="team-free"><button class="team-joe" type="button" data-agent="joe" aria-label="About ' + esc(T.joe.name) + '"><img src="' + esc(T.joe.img) + '" alt="" width="120" height="120" decoding="async"><span class="tj-name mono">' + esc(T.joe.name) + '</span></button>' +
-      '<div class="yard-bar"><p class="yard-hint mono">Tap anyone to see what they do</p><button class="of-toggle mono" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Open floor</span></button></div>' +
+      '<div class="yard-bar"><p class="yard-hint mono">Tap anyone to see what they do</p><button class="of-toggle mono" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Open floor</span></button><button class="of-enter mono" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Enter the office</span></button></div>' +
       '<div class="yard-scroll"><div class="yard" id="yard">' + crew.map(function (c) { return '<img class="of-desk" data-desk="' + esc(c[1]) + '" src="assets/office/desk.webp" alt="" aria-hidden="true" draggable="false">'; }).join('') + crew.map(function (c) {
         var a = c[0], id = c[1];
         var key = esc(a.sprite || id), src = 'assets/team/' + key + '-front.webp';
@@ -582,8 +583,9 @@
           '<img class="wk-top" src="' + src + '" alt="" draggable="false" decoding="async"><img class="wk-leg wk-l" src="' + src + '" alt="" draggable="false" decoding="async"><img class="wk-leg wk-r" src="' + src + '" alt="" draggable="false" decoding="async">' +
           '<span class="wk-side"><img class="wk-s1" src="assets/team/' + key + '-side1.webp" alt="" draggable="false" decoding="async"><img class="wk-s2" src="assets/team/' + key + '-side2.webp" alt="" draggable="false" decoding="async"></span>' +
           '<span class="wk-back"><img class="wk-b1" alt="" draggable="false" decoding="async"><img class="wk-b2" alt="" draggable="false" decoding="async"></span><span class="wk-pose"></span>' +
-          '</span><i class="wk-shadow" aria-hidden="true"></i></button>';
-      }).join('') + '</div></div></div>' +
+          '</span><i class="wk-shadow" aria-hidden="true"></i><span class="wk-say mono" aria-hidden="true"></span></button>';
+      }).join('') +
+      '</div></div></div>' +
       '<div class="org" id="org"><svg class="org-wires" aria-hidden="true"></svg><span class="peer-tag mono" hidden>peer</span>' +
       '<div class="org-row org-r0">' + orgNode(T.joe, 'joe') + '</div>' +
       '<div class="org-row org-r1"><div class="org-c2">' + orgNode(T.raphael, 'raphael') + '</div><div class="org-c3">' + orgNode(T.jarvis, 'jarvis') + '</div></div>' +
@@ -592,9 +594,21 @@
     tb.innerHTML = ht;
     Yard.init($('#yard')); JoeCam.init($('.team-joe img', tb));
     var tg = $('.of-toggle', tb); if (tg) { tg.addEventListener('click', function () { Yard.setOffice(!Yard.isOffice()); }); var on = Yard.isOffice(); tg.setAttribute('aria-pressed', String(on)); $('span', tg).textContent = on ? 'Open floor' : 'Office view'; }
+    var en = $('.of-enter', tb); if (en) en.addEventListener('click', function () { enterOffice(en); });
     if (orgRO) orgRO.disconnect();
     if ('ResizeObserver' in window) { orgRO = new ResizeObserver(layoutOrg); orgRO.observe($('#org')); }
   }
+  /* "Enter the office": the first-person version (office3d.js). Three.js + the game load only on the first press. */
+  function loadJS(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.async = false; s.onload = res; s.onerror = function () { rej(new Error(src)); }; document.head.appendChild(s); }); }
+  function enterOffice(btn) {
+    var lbl = $('span', btn), go = function () { try { window.Office3D.open(btn); } catch (e) { lbl.textContent = 'Needs WebGL, sorry'; } };
+    if (window.Office3D) { go(); return; }
+    if (btn.disabled) return; btn.disabled = true; lbl.textContent = 'Loading…';
+    (window.THREE ? Promise.resolve() : loadJS('assets/brain/three.min.js')).then(function () { return loadJS('office3d.js?v=202612080340'); })
+      .then(function () { btn.disabled = false; lbl.textContent = 'Enter the office'; go(); })
+      .catch(function () { btn.disabled = false; lbl.textContent = 'Couldn’t load, try again'; });
+  }
+  window.JBTeam = { open: function (id, opener) { openAgent(id, opener); }, data: function (id) { return agentData(id); }, lines: function (id) { return Yard.lines(id); }, pause: function () { Yard.stop(); }, resume: function () { Yard.wake(); } };
   function teamOrg(on) {
     var t = $('.oc-team'); if (!t) return;
     if (t.classList.contains('org-on') === on) return;
@@ -645,6 +659,41 @@
       var t = document.querySelector('.of-toggle'); if (t) { t.setAttribute('aria-pressed', String(OFF)); t.querySelector('span').textContent = OFF ? 'Open floor' : 'Office view'; }
       if (!OFF) { box.style.width = ''; box.style.removeProperty('--ofh'); }
       if (box.offsetParent) { stop(); fitYard(); scatter(); wake(); }
+    }
+
+    /* ---------- scripted speech bubbles over agents at their desks (2026-12-07). Nothing live: these are what each agent really does. ---------- */
+    var sayT = 2;
+    var SAY = {   /* scripted speech bubbles: [tool, what] (what each agent really does, nothing live) */
+      kenshin: [['Grep', 'hunting for leaked keys'], ['Bash', 'npm audit'], ['Read', 'which ports are open']],
+      senku: [['Search', 'comparing three tools'], ['Read', 'the pricing pages'], ['Write', 'a report with one pick']],
+      raphael: [['Chat', 'greeting a visitor'], ['Read', 'what the browser shares'], ['Note', 'none of it is saved']],
+      jarvis: [['Plan', 'today’s priorities'], ['Edit', 'CLAUDE.md'], ['Todo', 'what this session owes']],
+      levi: [['Audit', 'the agent roster'], ['Read', 'last week’s output'], ['Note', 'one overlap to fix']],
+      nami: [['Mail', 'reading receipts'], ['Check', 'renewal dates'], ['Flag', 'a trial about to convert']],
+      rohan: [['Edit', 'tightening the copy'], ['Read', 'the hook, out loud'], ['Write', 'two shorter versions']],
+      erina: [['Look', 'spacing and hierarchy'], ['Note', 'this reads as a template'], ['Pick', 'the one change that matters']],
+      kuroko: [['Cut', 'trimming dead air'], ['Sync', 'captions to the voice'], ['Check', 'the 9:16 re-crop']]
+    };
+    function typing(w) { return w.home && w.st === 'act' && w.a && w.a.name === 'type'; }
+    function sayOn(w) {
+      var L = SAY[w.id], el = $('.wk-say', w.el); if (!L || !el) return;
+      w.sayI = w.sayI == null ? Math.floor(Math.random() * L.length) : (w.sayI + 1) % L.length;
+      el.innerHTML = '<b>' + esc(L[w.sayI][0]) + '</b> ' + esc(L[w.sayI][1]);
+      w.el.classList.add('saying'); w.say = rnd(3.5, 5);
+    }
+    function sayOff(w) { if (w.say) { w.say = 0; w.el.classList.remove('saying'); } }
+    function says(dt) {
+      var on = 0;
+      ws.forEach(function (w) { if (w.say) { w.say -= dt; if (w.say <= 0 || !typing(w)) sayOff(w); else on++; } });
+      sayT -= dt; if (sayT > 0) return; sayT = rnd(2.2, 4);
+      if (on >= (phone() ? 1 : 2)) return;
+      var c = ws.filter(function (w) { return !w.say && typing(w) && SAY[w.id]; });
+      if (c.length) sayOn(c[Math.floor(Math.random() * c.length)]);
+    }
+    function nowLine(id) {   /* for the agent card: the line on their bubble right now, else one of their lines */
+      var w = ws.filter(function (x) { return x.id === id; })[0], L = SAY[id]; if (!L) return '';
+      var i = w && w.sayI != null ? w.sayI : Math.floor(Math.random() * L.length);
+      return L[i][0] + ' · ' + L[i][1];
     }
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function W() { return box.clientWidth; }
@@ -1303,7 +1352,7 @@
       clearFx(); g = go;
       director(dt);
       ws.forEach(function (w) { step(w, dt); });
-      if (OFF) deskSync();
+      if (OFF) { deskSync(); says(dt); }
       drawParticles(dt);
       raf = requestAnimationFrame(frame);
     }
@@ -1317,6 +1366,7 @@
         else if (w.a) stopAct(w);
         w.gos = null; w.el.classList.remove('walking', 'talking', 'acting', 'lifted', 'mir');
       });
+      ws.forEach(sayOff);
       fxList.length = 0; cracks.length = 0; clearFx(); JoeCam.stop();
     }
     function sync() { if (running()) wake(); else stop(); }
@@ -1346,6 +1396,7 @@
         place(w);
       });
       if (OFF) deskSync();
+      sayT = rnd(1, 2.5);
       gossipT = rnd(K.gossip1[0], K.gossip1[1]);
     }
     function focus() {   /* what Joe's photo should watch: held/falling > gossip > signature > pair > solo > a random walker */
@@ -1380,7 +1431,7 @@
     window.addEventListener('resize', refit);
     new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-paused'] });
     try { reduceMQ.addEventListener('change', sync); } catch (e) { if (reduceMQ.addListener) reduceMQ.addListener(sync); }
-    return { init: init, wake: wake, stop: stop, refit: refit, focus: focus, setOffice: setOffice, isOffice: function () { return OFF; } };
+    return { init: init, wake: wake, stop: stop, refit: refit, focus: focus, setOffice: setOffice, isOffice: function () { return OFF; }, doing: nowLine, lines: function (id) { return SAY[id] || []; } };
   })();
 
   /* Joe watches his team (Team tab photo only): two stacked layers crossfade. Watching is the default; he smiles now and then,

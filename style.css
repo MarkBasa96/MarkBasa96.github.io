@@ -1829,6 +1829,15 @@ html.running:not(.run-paused) .tabpanel.on .tile-go, html.running:not(.run-pause
 .yard.office .walker { width: calc(var(--ofh, 120px) * .86); }
 .yard.office .wk-body { height: var(--ofh, 120px); }
 .yard.office .wk-shadow { width: calc(var(--ofh, 120px) * .5); }
+/* speech bubbles over agents at their desks (2026-12-07). The room art is the same night office in both themes, so fixed colours. */
+.wk-say { position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translate(-50%, 4px); opacity: 0; transition: opacity .25s ease, transform .25s ease; pointer-events: none; z-index: 2;
+  font-size: 10.5px; line-height: 1.25; padding: 4px 8px; border-radius: 6px; background: #fffaf0; color: #1d1b24; border: 2px solid #1d1b24; white-space: nowrap; box-shadow: 0 2px 0 rgb(0 0 0 / .3); }
+.wk-say b { display: inline-block; margin-right: 3px; padding: 0 4px; border-radius: 3px; background: #1d1b24; color: #8fe3ff; font-weight: 700; }
+.wk-say::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: #1d1b24; }
+.yard.office .walker.saying .wk-say { opacity: 1; transform: translate(-50%, 0); }
+.yard:not(.office) .wk-say { display: none; }
+@media (max-width: 719px) { .wk-say { font-size: 9.5px; padding: 3px 6px; } }
+@media (prefers-reduced-motion: reduce) { .wk-say { transition: none; } }
 @media (max-width: 959px) {
   .yard-scroll { justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
   .yard-scroll:has(.yard.office) { padding-bottom: 4px; }
@@ -1841,3 +1850,44 @@ html.running:not(.run-paused) .tabpanel.on .tile-go, html.running:not(.run-pause
 .ag-pov img { border-radius: 11px; }
 #dag-body { display: block; }
 #dag-body > * + * { margin-top: 14px; }
+
+/* ================= My AI team: first-person office (office3d.js, 2026-12-07) =================
+   The game is its own night-time world, so the HUD uses fixed colours in both site themes. */
+.of-enter { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid #c9951f; background: #ffd36b; color: #1b1606; font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 #8a6414; }
+.of-enter .ic { width: 12px; height: 12px; }
+.of-enter:hover { background: #ffdc85; }
+.of-enter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.of-enter:disabled { opacity: .7; cursor: progress; }
+html.o3-on, html.o3-on body { overflow: hidden; }
+.o3 { position: fixed; inset: 0; z-index: 2147483000; background: #0d1018; color: #fff6dc; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; overscroll-behavior: none; }
+.o3[hidden] { display: none; }
+.o3-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; cursor: crosshair; }
+.o3.locked .o3-c { cursor: none; }
+.o3 kbd { display: inline-block; min-width: 1.6em; padding: 1px 5px; border-radius: 4px; background: #fff6dc; color: #14182a; font: inherit; font-weight: 700; text-align: center; box-shadow: 0 2px 0 #8a7a5a; }
+.o3-cross { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgb(255 246 220 / .85); box-shadow: 0 0 0 2px rgb(0 0 0 / .35); pointer-events: none; }
+.o3-x { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; z-index: 3; padding: 8px 12px; border-radius: 8px; border: 2px solid #fff6dc; background: rgb(20 24 42 / .85); color: #fff6dc; font-size: 12px; cursor: pointer; }
+.o3-prompt { position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 8px; background: rgb(20 24 42 / .88); border: 2px solid #ffd36b; font-size: 13px; white-space: nowrap; pointer-events: none; }
+.o3-prompt b { color: #ffd36b; }
+.o3-toast { position: absolute; left: 50%; top: max(16px, env(safe-area-inset-top)); transform: translateX(-50%); width: max-content; max-width: min(560px, calc(100% - 140px)); margin: 0; padding: 9px 14px; border-radius: 8px; background: rgb(20 24 42 / .92); border: 2px solid #5fb6ff; font-size: 12.5px; line-height: 1.4; text-align: center; pointer-events: none; }
+.o3-prompt[hidden], .o3-toast[hidden], .o3-dlg[hidden], .o3-act[hidden], .o3-joy[hidden], .o3-help[hidden], .o3-face[hidden] { display: none; }
+.o3-dlg { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(720px, calc(100% - 24px)); display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 10px; background: #14182a; border: 3px solid #fff6dc; box-shadow: 0 6px 0 rgb(0 0 0 / .45); z-index: 2; }
+.o3-face { width: 64px; height: 92px; object-fit: contain; object-position: top; image-rendering: pixelated; flex: none; background: #232a44; border-radius: 6px; }
+.o3-dbody { min-width: 0; flex: 1; }
+.o3-dname { margin: 0 0 4px; color: #ffd36b; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.o3-dtext { margin: 0 0 10px; font-size: 15px; line-height: 1.5; min-height: 3em; color: #fff6dc; }
+.o3-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.o3-choices button { font: inherit; font-size: 13px; padding: 7px 11px; border-radius: 7px; border: 2px solid #5a6488; background: #1f2540; color: #fff6dc; cursor: pointer; text-align: left; }
+.o3-choices button:hover, .o3-choices button:focus-visible { border-color: #ffd36b; outline: none; }
+.o3-choices kbd { margin-right: 4px; font-size: 11px; }
+.o3-joy { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 2px solid rgb(255 246 220 / .5); background: rgb(20 24 42 / .35); pointer-events: none; }
+.o3-joy i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgb(255 246 220 / .75); }
+.o3-act { position: absolute; right: 18px; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 10px); z-index: 1; min-width: 84px; padding: 16px 18px; border-radius: 50px; border: 3px solid #1b1606; background: #ffd36b; color: #1b1606; font-size: 14px; font-weight: 700; box-shadow: 0 4px 0 #8a6414; }
+.o3-help { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: rgb(8 10 16 / .62); z-index: 4; }
+.o3-card { width: min(440px, 100%); padding: 22px 22px 20px; border-radius: 12px; background: #14182a; border: 3px solid #fff6dc; box-shadow: 0 8px 0 rgb(0 0 0 / .45); }
+.o3-kicker { margin: 0 0 6px; color: #5fb6ff; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.o3-card h2 { margin: 0 0 8px; font-size: 24px; color: #ffd36b; }
+.o3-card p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: #e9e3d0; }
+.o3-keys { margin: 0 0 16px; padding: 0; list-style: none; font-size: 12.5px; line-height: 2; color: #fff6dc; }
+.o3-go { width: 100%; padding: 12px; border-radius: 8px; border: 3px solid #1b1606; background: #ffd36b; color: #1b1606; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #8a6414; }
+.o3-go:focus-visible, .o3-x:focus-visible, .o3-act:focus-visible { outline: 3px solid #5fb6ff; outline-offset: 2px; }
+@media (max-width: 719px) { .o3-dlg { gap: 10px; padding: 12px; bottom: max(12px, env(safe-area-inset-bottom)); } .o3-face { width: 46px; height: 66px; } .o3-dtext { font-size: 14px; } .o3-choices button { font-size: 12.5px; } .o3-prompt { font-size: 12px; top: calc(50% + 26px); } }
