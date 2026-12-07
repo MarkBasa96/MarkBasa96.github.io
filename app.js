@@ -1607,9 +1607,9 @@
     var tiles = [
       { tab: 'how', icon: 'route', t: 'Automations that run themselves', x: 'n8n and Power Automate, with webhooks, API calls, error alerts and a written SOP for every build.' },
       { tab: 'experience', icon: 'briefcase', t: 'Led a team', x: 'Led 4 VAs on 300+ requests a month, with SOPs, QA and a KPI dashboard.' },
-      { tab: 'pricing', icon: 'wallet', t: 'Clear pricing', x: 'From $15 an hour, monthly support from $300, automation builds from $300.' },
       { tab: 'work', icon: 'grid', t: 'Apps you can try today', x: 'Gastos, Patas, Demi Plank, GoniLift and more, live now.' },
       { tab: 'team', icon: 'bot', t: 'My AI team, with my approval', x: 'Specialist AI agents check security, research, writing and design. Nothing ships without my OK.' },
+      { tab: 'pricing', icon: 'wallet', t: 'Clear pricing', x: 'From $15 an hour, monthly support from $300, automation builds from $300.' },
       { tab: 'contact', icon: 'mail', t: "Let's work together", x: 'Part-time and project work. Usually replies within a day, Manila time.' }
     ];
     box.innerHTML = tiles.map(function (k) {
@@ -2178,15 +2178,15 @@
       RUN_TABS.indexOf(curTab) >= 0 ? { g: 'Actions', label: 'Run workflow (this page)', icon: 'play', run: function () { Run.start('page'); } } : null,
       { g: 'Actions', label: 'Play cat game', icon: 'cat', run: function () { if (window.CatGame) window.CatGame.open(); } },
       { g: 'Pages', label: 'Home', icon: 'home', run: function () { jump('home'); } },
+      { g: 'Pages', label: 'Experience', icon: 'briefcase', run: function () { jump('experience'); } },
       { g: 'Pages', label: 'Work', icon: 'grid', run: function () { jump('work'); } },
       { g: 'Pages', label: 'How I work', icon: 'route', run: function () { jump('how'); } },
-      { g: 'Pages', label: 'Second brain', icon: 'brain', run: function () { jump('brain'); } },
-      { g: 'Pages', label: 'Experience', icon: 'briefcase', run: function () { jump('experience'); } },
       { g: 'Pages', label: 'Toolbox', icon: 'spark', run: function () { jump('toolbox'); } },
-      { g: 'Pages', label: 'My AI team', icon: 'bot', run: function () { jump('team'); } },
       { g: 'Pages', label: 'Pricing', icon: 'wallet', run: function () { jump('pricing'); } },
       { g: 'Pages', label: 'Contact', icon: 'mail', run: function () { jump('contact'); } },
-      { g: 'Pages', label: 'FAQ', icon: 'quiz', run: function () { jump('faq'); } }
+      { g: 'Pages', label: 'FAQ', icon: 'quiz', run: function () { jump('faq'); } },
+      { g: 'Pages', label: 'My AI team', icon: 'bot', run: function () { jump('team'); } },
+      { g: 'Pages', label: 'Second brain', icon: 'brain', run: function () { jump('brain'); } }
     ].filter(Boolean);
     projects().forEach(function (p) {
       list.push({ g: 'Projects', label: p.name, hint: p.visibility === 'public' ? '' : 'private', icon: p.icon || 'glyph', img: p.icon_img || '', run: function (o) {
