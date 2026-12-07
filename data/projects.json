@@ -247,14 +247,14 @@
     },
     {
       "id": "mindminer-imposters",
-      "name": "Mind Miners Imposters",
+      "name": "MindMiners",
       "icon": "grid",
       "group": "apps",
       "one_liner": "Browser party game: miners finish team tasks while hidden fakers sabotage them.",
       "status": "live",
       "visibility": "public",
-      "url": "https://markbasa96.github.io/mindminer-imposters/",
-      "repo": "MarkBasa96/mindminer-imposters",
+      "url": "https://markbasa96.github.io/mindminers/",
+      "repo": "MarkBasa96/mindminers",
       "tags": [
         "Multiplayer",
         "Browser game"
