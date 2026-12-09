@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-09",
   "projects": [
     {
       "id": "gastos",
@@ -151,6 +151,27 @@
       "featured": true,
       "updated": "2026-11",
       "icon_img": "assets/apps/second-brain-starter.png"
+    },
+    {
+      "id": "kimmy",
+      "name": "Kimmy",
+      "icon": "chat",
+      "group": "ai",
+      "one_liner": "Private AI chat that runs on your own PC with Ollama: free, offline, made for modest computers.",
+      "status": "live",
+      "status_label": "Public repo",
+      "visibility": "public",
+      "url": "https://github.com/MarkBasa96/kimmy",
+      "repo": "MarkBasa96/kimmy",
+      "tags": [
+        "Ollama",
+        "Offline",
+        "AI"
+      ],
+      "details": "A Claude-style chat window for AI models that run on your own computer, so nothing you type leaves it. Projects with their own instructions, memory and skills, a model picker and optional offline dictation. The repo doubles as a step-by-step guide to installing local AI on a modest PC: a one-click Windows setup picks a model that fits your RAM.",
+      "featured": true,
+      "updated": "2026-12",
+      "icon_img": "assets/apps/kimmy.png"
     },
     {
       "id": "ask-her-out",
