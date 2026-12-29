@@ -9,6 +9,8 @@
 (function () {
   'use strict';
   var THREE = window.THREE; if (!THREE) return;
+  var REAL = null;   /* the realistic lobby pilot (office-real.js), only with ?office=real */
+  var wantReal = !!window.OfficeReal && /[?&]office=real(&|$)/.test(location.search);
   var root = document.documentElement;
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var touchMQ = window.matchMedia('(pointer: coarse)');
@@ -135,9 +137,14 @@
     makeTextures(); buildGrid();
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0d1018); scene.fog = new THREE.Fog(0x0d1018, 5, 24);
-    scene.add(new THREE.HemisphereLight(0xfff4e0, 0x404058, .95)); scene.add(new THREE.AmbientLight(0xffffff, .35));
+    var hemi = new THREE.HemisphereLight(0xfff4e0, 0x404058, .95), amb = new THREE.AmbientLight(0xffffff, .35); scene.add(hemi); scene.add(amb);
     var sun = new THREE.DirectionalLight(0xffffff, .35); sun.position.set(.4, 1, .25); scene.add(sun);
-    buildShell(); buildDoors(); buildLobby(); buildHall(); buildKitchen(); buildJarvis(); buildKenshin(); buildSenku(); buildLevi(); buildRohan(); buildKuroko(); buildNami(); buildErina(); buildFrontOffice(); buildGym(); buildNPCs();
+    if (wantReal) {
+      REAL = window.OfficeReal({ scene: scene, renderer: renderer, camera: camera, canvas: canvas, stage: stage, solids: solids, item: item, close: close, me: me, hemi: hemi, amb: amb, key: sun, touch: touch, calm: calm,
+        talkDistance: function () { return dlg.open && dlg.npc ? Math.hypot(dlg.npc.x - me.x, dlg.npc.z - me.z) : null; } });
+      REAL.build();
+    }
+    buildShell(); buildDoors(); if (!REAL) buildLobby(); buildHall(); buildKitchen(); buildJarvis(); buildKenshin(); buildSenku(); buildLevi(); buildRohan(); buildKuroko(); buildNami(); buildErina(); buildFrontOffice(); buildGym(); buildNPCs();
     built = true;
   }
 
@@ -154,7 +161,7 @@
     }
     function open(x, z) { var c = C(x, z); return c && (!c.solid || c.door); }
     for (var z = 0; z < GH; z++) for (var x = 0; x < GW; x++) {
-      var c = C(x, z); if (!open(x, z)) continue;
+      var c = C(x, z); if (!open(x, z) || (REAL && c.reg === 'lobby')) continue;
       var R = REG[c.reg] || REG.hall, tint = R[3], H = WALL_H;
       var lit = (c.reg === 'hall' && x === 10 && z % 4 === 0) || (c.reg !== 'hall' && c.reg !== 'kitchen' && (x === 4 || x === 16) && (z % 8 === 46 % 8)) || (c.reg === 'kitchen' && x % 5 === 0 && z % 4 === 1) || (c.reg === 'lobby' && x % 4 === 0 && z === 53);
       quad(R[0], [[x, 0, z + 1], [x + 1, 0, z + 1], [x + 1, 0, z], [x, 0, z]], [.92, .92, .92, .92], tint);
@@ -748,7 +755,14 @@
       var mat = new THREE.SpriteMaterial({ color: 0xf2f2f2, fog: true, transparent: true, alphaTest: .5 }), sp = new THREE.Sprite(mat);
       sp.scale.set(H * .45, H, 1); scene.add(sp);
       var em = new THREE.Sprite(new THREE.SpriteMaterial({ map: emoteTex('…'), transparent: true, alphaTest: .5, fog: false, depthTest: true })); em.visible = false; em.scale.set(.36, .36, 1); scene.add(em);
+      var fixed = REAL && id === 'raphael';
       var n = { id: id, x: START[id][0], z: START[id][1], sp: sp, mat: mat, em: em, tex: {}, frame: '', st: 'idle', wait: Math.random() * 2, acts: ROUTINE[id], ai: -1, act: null, path: null, hx: 0, hz: 1, ph: Math.random() * 6, talks: 0, noticed: false, emT: 0, emI: 0, sndT: 0, fT: 0, fI: 0, bub: [] };
+      if (fixed) {   /* pilot: she stays at the front desk */
+        n.fixed = true; n.x = REAL.raphael[0]; n.z = REAL.raphael[1]; n.sp.visible = false; n.body = REAL.figure(n.x, n.z); n.body.rotation.y = Math.PI / 2;
+        n.acts = [ROUTINE.raphael[0], ROUTINE.raphael[1], ROUTINE.raphael[4]]; n.ai = 0; n.act = n.acts[0]; n.st = 'act'; n.wait = 8;
+        npcs.push(n); n.item = item(n.x, n.z, function () { return 'Talk to'; }, function () { return nameOf(id); }, function () { talk(n); }, 2.2);
+        return;
+      }
       ['front', 'side1', 'side2', 'back1', 'back2'].forEach(function (f) { loadFrame(n, f); });
       loadFrame(n, 'side1', true); loadFrame(n, 'side2', true);
       n.acts.forEach(function (a) { (a.frames || []).forEach(function (f) { loadFrame(n, f); }); });
@@ -786,6 +800,13 @@
     var dxp = me.x - n.x, dzp = me.z - n.z, dp = Math.hypot(dxp, dzp), vol = Math.max(0, 1 - dp / 7);
     var looking = (-Math.sin(me.yaw) * -dxp + -Math.cos(me.yaw) * -dzp) / (dp || 1) > .6;
     var bob = 0, sq = 1;
+    if (n.fixed) {   /* stands behind the desk; turns to you when you are close */
+      if (n.st === 'bye' && (n.wait -= dt) <= 0) { n.st = 'act'; n.wait = 6; }
+      else if (n.st === 'act' && (n.wait -= dt) <= 0) { n.ai = (n.ai + 1) % n.acts.length; n.act = n.acts[n.ai]; n.wait = 8; }
+      var face = n.st === 'talk' || dp < 3.5 ? Math.atan2(dxp, dzp) : Math.PI / 2, da = Math.atan2(Math.sin(face - n.body.rotation.y), Math.cos(face - n.body.rotation.y));
+      n.body.rotation.y += da * Math.min(1, dt * 4);
+      return;
+    }
     if (n.st === 'talk' || n.st === 'bye') {
       n.hx = dxp / (dp || 1); n.hz = dzp / (dp || 1);
       if (n.st === 'bye') { n.wait -= dt; setFrame(n, n.tex.wave ? 'wave' : 'front'); if (n.wait <= 0) { n.st = 'act'; n.wait = Math.max(n.wait, 1.5); emote(n, null); if (n.act && n.act.at && Math.hypot(n.x - n.act.at[0], n.z - n.act.at[1]) > .2) { n.path = findPath(n.x, n.z, n.act.at[0], n.act.at[1]); n.st = 'walk'; } else if (n.act) beginAct(n); } }
@@ -957,7 +978,7 @@
   function showPage() {
     var text = dlg.pages[dlg.i], last = dlg.i === dlg.pages.length - 1, choices = last && Array.isArray(dlg.after) ? dlg.after : null, id = dlg.spk;
     hud.dName.textContent = id ? nameOf(id) : dlg.title;
-    hud.dFace.hidden = !id; if (id) hud.dFace.src = 'assets/team/' + id + '-front.webp';
+    hud.dFace.hidden = !id || (REAL && id === 'raphael'); if (id) hud.dFace.src = 'assets/team/' + id + '-front.webp';
     hud.dChoices.innerHTML = ''; hud.more.hidden = true; dlg.choices = null;
     clearInterval(typeT);
     function done() {
@@ -1016,7 +1037,7 @@
     document.body.appendChild(stage);
     canvas = stage.querySelector('.o3-c');
     hud = { prompt: stage.querySelector('.o3-prompt'), toast: stage.querySelector('.o3-toast'), dlg: stage.querySelector('.o3-dlg'), dName: stage.querySelector('.o3-dname'), dText: stage.querySelector('.o3-dtext'), dChoices: stage.querySelector('.o3-choices'), dFace: stage.querySelector('.o3-face'), more: stage.querySelector('.o3-more'), joy: stage.querySelector('.o3-joy'), act: stage.querySelector('.o3-act'), help: stage.querySelector('.o3-help'), keys: stage.querySelector('.o3-keys'), snd: stage.querySelector('.o3-snd') };
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'low-power' });
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: wantReal, powerPreference: wantReal ? 'default' : 'low-power' });
     renderer.setPixelRatio(1);
     camera = new THREE.PerspectiveCamera(72, 1, .05, 60);
     stage.querySelector('.o3-x').addEventListener('click', close);
@@ -1085,13 +1106,15 @@
 
   function resize() {
     if (!renderer || !isOpen) return;
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    if (REAL) { REAL.resize(innerWidth, innerHeight); return; }
     var w = innerWidth, h = innerHeight, s = Math.max(2, Math.round(h / 270));   /* about 270 rendered rows, scaled up: chunky pixels */
     renderer.setSize(Math.ceil(w / s), Math.ceil(h / s), false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
   }
+  function draw(now) { if (REAL) REAL.render(now); else renderer.render(scene, camera); }
   function frame(now) {
     raf = 0; if (!isOpen) return;
-    if (!document.hidden) { var dt = Math.min(.05, (now - (last || now)) / 1000); last = now; step(dt); renderer.render(scene, camera); }
+    if (!document.hidden) { var dt = Math.min(.05, (now - (last || now)) / 1000); last = now; step(dt); draw(now); }
     else last = 0;
     raf = requestAnimationFrame(frame);
   }
@@ -1104,7 +1127,7 @@
     if (isOpen) return;
     if (!built) { buildStage(); buildWorld(); buildNav(); }
     opener = from || document.activeElement; isOpen = true; keys = {}; joy = null; lookT = null;
-    me.x = 10.5; me.z = 55.2; me.yaw = 0; me.pitch = 0; me.turnTo = null; focus = null;
+    me.x = 10.5; me.z = 55.2; me.yaw = REAL ? REAL.spawn.yaw : 0; me.pitch = 0; me.turnTo = null; focus = null;
     hud.keys.innerHTML = touch()
       ? '<li>Left thumb: walk</li><li>Right thumb: look around</li><li>Tap the button that appears to talk or open a door</li><li>Music and sound: on (button, top right)</li>'
       : '<li><kbd>W A S D</kbd> walk · <kbd>Shift</kbd> run</li><li>Mouse: look around (click the view first)</li><li><kbd>E</kbd> talk, open doors · <kbd>Esc</kbd> leave</li><li><kbd>M</kbd> music and sound on/off</li>';
@@ -1112,7 +1135,7 @@
     syncSound();
     stage.hidden = false; root.classList.add('o3-on');
     if (team().pause) team().pause();
-    resize(); camera.position.set(me.x, 1.6, me.z); camera.rotation.set(0, 0, 0, 'YXZ'); renderer.render(scene, camera);
+    resize(); camera.position.set(me.x, 1.6, me.z); camera.rotation.set(0, me.yaw, 0, 'YXZ'); draw(0);
     last = 0; raf = requestAnimationFrame(frame);
     var go = stage.querySelector('.o3-go'); if (go) go.focus({ preventScroll: true });
   }
