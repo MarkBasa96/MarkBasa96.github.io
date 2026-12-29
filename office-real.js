@@ -1,5 +1,5 @@
 /* Realistic lobby pilot for the first-person office, only with ?office=real (app.js loads this file then).
-   office3d.js calls the hooks returned here: build the lobby, light it, stand Raphael at the desk, render.
+   office3d.js calls the hooks returned here: build the lobby, light it, render. The team stay pixel sprites.
    Everything is drawn in code (textures on canvases, no model or image files). Three.js r128.
    Without the flag this file is never downloaded and the office is the pixel one. */
 (function () {
@@ -318,22 +318,6 @@
       p.needsUpdate = true;
     }
 
-    /* ---------------- Raphael's stand-in until her pictures go in ---------------- */
-    function figure(x, z) {
-      var grey = new THREE.MeshStandardMaterial({ color: 0x9a9a9d, roughness: .85 }), g = new THREE.Group(); g.position.set(x, 0, z);
-      function part(geo, px, py, pz, sz) { var m = new THREE.Mesh(geo, grey); m.position.set(px, py, pz || 0); if (sz) m.scale.z = sz; m.castShadow = true; g.add(m); return m; }
-      function limb(r0, r1, len, px, py) { part(new THREE.CylinderGeometry(r0, r1, len, 16), px, py); part(new THREE.SphereGeometry(r0, 16, 10), px, py + len / 2); part(new THREE.SphereGeometry(r1, 16, 10), px, py - len / 2); }
-      limb(.08, .055, .78, -.09, .46); limb(.08, .055, .78, .09, .46);
-      part(new THREE.CylinderGeometry(.14, .17, .24, 24), 0, .9, 0, .68);
-      part(new THREE.CylinderGeometry(.19, .14, .44, 24), 0, 1.22, 0, .62);
-      part(new THREE.SphereGeometry(.19, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), 0, 1.44, 0, .62).scale.y = .4;
-      part(new THREE.CylinderGeometry(.045, .05, .09, 16), 0, 1.51);
-      part(new THREE.SphereGeometry(.105, 24, 18), 0, 1.63).scale.set(.95, 1.14, 1);
-      limb(.048, .032, .56, -.235, 1.13); limb(.048, .032, .56, .235, 1.13);
-      scene.add(g); blob(x, z, .75, .75, .6);
-      return g;
-    }
-
     /* ---------------- picture quality, sway, blur, frame counter ---------------- */
     var rt, post, postScene, postCam, blurK = 0, shadowDone = false, last = 0, swayT = 0, px = null, pz = null, still = 0;
     var fpsEl = null, fpsN = 0, fpsT = 0;
@@ -417,9 +401,8 @@
     }
 
     return {
-      build: build, render: render, resize: resize, figure: figure,
-      spawn: { x: 10.5, z: 55.2, yaw: phone ? 1.2 : 1.35 },
-      raphael: [5.75, 53.6]
+      build: build, render: render, resize: resize,
+      spawn: { x: 10.5, z: 55.2, yaw: phone ? 1.2 : 1.35 }
     };
   };
 })();

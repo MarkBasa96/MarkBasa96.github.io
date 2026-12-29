@@ -755,14 +755,7 @@
       var mat = new THREE.SpriteMaterial({ color: 0xf2f2f2, fog: true, transparent: true, alphaTest: .5 }), sp = new THREE.Sprite(mat);
       sp.scale.set(H * .45, H, 1); scene.add(sp);
       var em = new THREE.Sprite(new THREE.SpriteMaterial({ map: emoteTex('…'), transparent: true, alphaTest: .5, fog: false, depthTest: true })); em.visible = false; em.scale.set(.36, .36, 1); scene.add(em);
-      var fixed = REAL && id === 'raphael';
       var n = { id: id, x: START[id][0], z: START[id][1], sp: sp, mat: mat, em: em, tex: {}, frame: '', st: 'idle', wait: Math.random() * 2, acts: ROUTINE[id], ai: -1, act: null, path: null, hx: 0, hz: 1, ph: Math.random() * 6, talks: 0, noticed: false, emT: 0, emI: 0, sndT: 0, fT: 0, fI: 0, bub: [] };
-      if (fixed) {   /* pilot: she stays at the front desk */
-        n.fixed = true; n.x = REAL.raphael[0]; n.z = REAL.raphael[1]; n.sp.visible = false; n.body = REAL.figure(n.x, n.z); n.body.rotation.y = Math.PI / 2;
-        n.acts = [ROUTINE.raphael[0], ROUTINE.raphael[1], ROUTINE.raphael[4]]; n.ai = 0; n.act = n.acts[0]; n.st = 'act'; n.wait = 8;
-        npcs.push(n); n.item = item(n.x, n.z, function () { return 'Talk to'; }, function () { return nameOf(id); }, function () { talk(n); }, 2.2);
-        return;
-      }
       ['front', 'side1', 'side2', 'back1', 'back2'].forEach(function (f) { loadFrame(n, f); });
       loadFrame(n, 'side1', true); loadFrame(n, 'side2', true);
       n.acts.forEach(function (a) { (a.frames || []).forEach(function (f) { loadFrame(n, f); }); });
@@ -800,13 +793,6 @@
     var dxp = me.x - n.x, dzp = me.z - n.z, dp = Math.hypot(dxp, dzp), vol = Math.max(0, 1 - dp / 7);
     var looking = (-Math.sin(me.yaw) * -dxp + -Math.cos(me.yaw) * -dzp) / (dp || 1) > .6;
     var bob = 0, sq = 1;
-    if (n.fixed) {   /* stands behind the desk; turns to you when you are close */
-      if (n.st === 'bye' && (n.wait -= dt) <= 0) { n.st = 'act'; n.wait = 6; }
-      else if (n.st === 'act' && (n.wait -= dt) <= 0) { n.ai = (n.ai + 1) % n.acts.length; n.act = n.acts[n.ai]; n.wait = 8; }
-      var face = n.st === 'talk' || dp < 3.5 ? Math.atan2(dxp, dzp) : Math.PI / 2, da = Math.atan2(Math.sin(face - n.body.rotation.y), Math.cos(face - n.body.rotation.y));
-      n.body.rotation.y += da * Math.min(1, dt * 4);
-      return;
-    }
     if (n.st === 'talk' || n.st === 'bye') {
       n.hx = dxp / (dp || 1); n.hz = dzp / (dp || 1);
       if (n.st === 'bye') { n.wait -= dt; setFrame(n, n.tex.wave ? 'wave' : 'front'); if (n.wait <= 0) { n.st = 'act'; n.wait = Math.max(n.wait, 1.5); emote(n, null); if (n.act && n.act.at && Math.hypot(n.x - n.act.at[0], n.z - n.act.at[1]) > .2) { n.path = findPath(n.x, n.z, n.act.at[0], n.act.at[1]); n.st = 'walk'; } else if (n.act) beginAct(n); } }
@@ -978,7 +964,7 @@
   function showPage() {
     var text = dlg.pages[dlg.i], last = dlg.i === dlg.pages.length - 1, choices = last && Array.isArray(dlg.after) ? dlg.after : null, id = dlg.spk;
     hud.dName.textContent = id ? nameOf(id) : dlg.title;
-    hud.dFace.hidden = !id || (REAL && id === 'raphael'); if (id) hud.dFace.src = 'assets/team/' + id + '-front.webp';
+    hud.dFace.hidden = !id; if (id) hud.dFace.src = 'assets/team/' + id + '-front.webp';
     hud.dChoices.innerHTML = ''; hud.more.hidden = true; dlg.choices = null;
     clearInterval(typeT);
     function done() {
