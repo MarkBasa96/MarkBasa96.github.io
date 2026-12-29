@@ -24,9 +24,10 @@
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
   function canvasTex(w, h, draw) {
-    var c = document.createElement('canvas'); c.width = w; c.height = h;
-    var g = c.getContext('2d'); g.imageSmoothingEnabled = false; draw(g, w, h);
-    var t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+    var S = REAL ? 4 : 1;   /* realistic look: draw the same picture four times sharper */
+    var c = document.createElement('canvas'); c.width = w * S; c.height = h * S;
+    var g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.scale(S, S); draw(g, w, h);
+    var t = new THREE.CanvasTexture(c); if (REAL) t.anisotropy = 4; else { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; }
     if (!(w & (w - 1)) && !(h & (h - 1))) t.wrapS = t.wrapT = THREE.RepeatWrapping;   /* only power-of-two textures tile (older phones need that) */
     return t;
   }
@@ -86,6 +87,7 @@
     });
   }
   function doorTex(id, locked, label, sub) {
+    if (REAL) return REAL.doorTex(locked, label, sub);
     var c = document.createElement('canvas'); c.width = 64; c.height = 128;
     var g = c.getContext('2d'); g.imageSmoothingEnabled = false;
     speckle(g, 64, 128, locked ? [128, 92, 64] : [150, 106, 70], .08);
@@ -130,7 +132,11 @@
   var scene, camera, renderer, canvas, stage, built = false, solids = [], items = [], npcs = [], doors = [], blinkers = [];
   var mats = {};
   function M(key, fn) { if (!mats[key]) mats[key] = fn(); return mats[key]; }
-  function lam(color, map, emissive) { return new THREE.MeshLambertMaterial({ color: color, map: map || null, emissive: emissive || 0 }); }
+  function lam(color, map, emissive) {
+    var m = new THREE.MeshLambertMaterial({ color: color, map: map || null, emissive: emissive || 0 });
+    if (REAL && !map) { m.map = REAL.grainFor(color); m.userData.grain = true; }
+    return m;
+  }
   function glow(color, map) { return new THREE.MeshBasicMaterial({ color: color, map: map || null }); }
 
   function buildWorld() {
@@ -142,18 +148,19 @@
     if (wantReal) {
       REAL = window.OfficeReal({ scene: scene, renderer: renderer, camera: camera, canvas: canvas, stage: stage, solids: solids, item: item, close: close, me: me, hemi: hemi, amb: amb, key: sun, touch: touch, calm: calm,
         talkDistance: function () { return dlg.open && dlg.npc ? Math.hypot(dlg.npc.x - me.x, dlg.npc.z - me.z) : null; } });
-      REAL.build();
+      REAL.build(); REAL.textures(TX);
     }
-    buildShell(); buildDoors(); if (!REAL) buildLobby(); buildHall(); buildKitchen(); buildJarvis(); buildKenshin(); buildSenku(); buildLevi(); buildRohan(); buildKuroko(); buildNami(); buildErina(); buildFrontOffice(); buildGym(); buildNPCs();
+    buildShell(); buildDoors(); if (!REAL) buildLobby(); buildHall(); buildKitchen(); buildJarvis(); buildKenshin(); buildSenku(); buildLevi(); buildRohan(); buildKuroko(); buildNami(); buildErina(); buildFrontOffice(); buildGym(); if (REAL) REAL.finish(REAL.lobbySolids()); buildNPCs();
     built = true;
   }
 
   /* walls, floors and ceilings as merged quads: one mesh per texture, shaded per face like an old shooter */
   function buildShell() {
-    var groups = {};
+    var groups = {}, edges = [], pools = [];
     function G(tex) { if (!groups[tex]) groups[tex] = { p: [], u: [], c: [] }; return groups[tex]; }
     function quad(tex, v, shade, tint) {   /* v: 4 corners BL, BR, TR, TL as [x,y,z]; per-vertex shade */
       var g = G(tex), uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+      if (REAL && v[0][1] === 0 && v[2][1] === 0) uv = v.map(function (p) { return [p[0] / 2, p[2] / 2]; });   /* floors: planks and tiles run across cells */
       [0, 1, 2, 0, 2, 3].forEach(function (i) {
         g.p.push(v[i][0], v[i][1], v[i][2]); g.u.push(uv[i][0], uv[i][1]);
         var s = shade[i]; g.c.push(s * tint[0], s * tint[1], s * tint[2]);
@@ -167,6 +174,14 @@
       quad(R[0], [[x, 0, z + 1], [x + 1, 0, z + 1], [x + 1, 0, z], [x, 0, z]], [.92, .92, .92, .92], tint);
       quad(lit ? 'light' : R[2], [[x, H, z], [x + 1, H, z], [x + 1, H, z + 1], [x, H, z + 1]], lit ? [1.1, 1.1, 1.1, 1.1] : [.72, .72, .72, .72], lit ? [1, 1, 1] : tint);
       var lo = .78, hi = 1;
+      if (REAL) {
+        var B = .34;
+        if (!open(x, z - 1)) edges.push([[x, z], [x + 1, z], [x + 1, z + B], [x, z + B]]);
+        if (!open(x, z + 1)) edges.push([[x + 1, z + 1], [x, z + 1], [x, z + 1 - B], [x + 1, z + 1 - B]]);
+        if (!open(x - 1, z)) edges.push([[x, z + 1], [x, z], [x + B, z], [x + B, z + 1]]);
+        if (!open(x + 1, z)) edges.push([[x + 1, z], [x + 1, z + 1], [x + 1 - B, z + 1], [x + 1 - B, z]]);
+        if (lit) pools.push([[x - 1, z - 1], [x + 2, z - 1], [x + 2, z + 2], [x - 1, z + 2]]);
+      }
       if (!open(x, z - 1)) quad(R[1], [[x, 0, z], [x + 1, 0, z], [x + 1, H, z], [x, H, z]], [lo * .85, lo * .85, hi * .85, hi * .85], tint);
       if (!open(x, z + 1)) quad(R[1], [[x + 1, 0, z + 1], [x, 0, z + 1], [x, H, z + 1], [x + 1, H, z + 1]], [lo * .85, lo * .85, hi * .85, hi * .85], tint);
       if (!open(x - 1, z)) quad(R[1], [[x, 0, z + 1], [x, 0, z], [x, H, z], [x, H, z + 1]], [lo, lo, hi, hi], tint);
@@ -179,20 +194,21 @@
       geo.setAttribute('color', new THREE.Float32BufferAttribute(g.c, 3));
       scene.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: TX[k], vertexColors: true, side: THREE.DoubleSide })));
     });
+    if (REAL) REAL.floorLight(edges, pools);
   }
   function box(x, z, w, d, h, y, mat, solid) {
-    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, (y || 0) + h / 2, z); scene.add(m);
+    var m = new THREE.Mesh(REAL && mat.userData.grain ? REAL.rbox(w, h, d, .025) : new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, (y || 0) + h / 2, z); scene.add(m);
     if (solid) solids.push({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2 });
     return m;
   }
   function cyl(x, z, r, h, y, mat, solid, seg) {
-    var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 10), mat); m.position.set(x, (y || 0) + h / 2, z); scene.add(m);
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, (seg || 10) * (REAL ? 3 : 1)), mat); m.position.set(x, (y || 0) + h / 2, z); scene.add(m);
     if (solid) solids.push({ x0: x - r, x1: x + r, z0: z - r, z1: z + r });
     return m;
   }
   function plane(x, y, z, w, h, rotY, mat) { var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.y = rotY || 0; scene.add(m); return m; }
   function plant(x, z, s) {
-    s = s || 1; cyl(x, z, .2 * s, .35 * s, 0, M('pot', function () { return lam(0xb5653d); }), true, 8);
+    s = s || 1; if (REAL) { REAL.plant(x, z, s); return; } cyl(x, z, .2 * s, .35 * s, 0, M('pot', function () { return lam(0xb5653d); }), true, 8);
     var leaf = M('leaf', function () { return lam(0x3f8f4a); });
     for (var i = 0; i < 4; i++) { var m = new THREE.Mesh(new THREE.ConeGeometry(.22 * s, .7 * s, 5), leaf); m.position.set(x + Math.cos(i * 1.6) * .12 * s, .35 * s + .35 * s + i * .08 * s, z + Math.sin(i * 1.6) * .12 * s); m.rotation.z = Math.cos(i * 2) * .3; scene.add(m); }
   }

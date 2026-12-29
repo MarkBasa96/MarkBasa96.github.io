@@ -1,4 +1,4 @@
-/* Realistic lobby pilot for the first-person office, only with ?office=real (app.js loads this file then).
+/* Realistic look for the first-person office, only with ?office=real (app.js loads this file then).
    office3d.js calls the hooks returned here: build the lobby, light it, render. The team stay pixel sprites.
    Everything is drawn in code (textures on canvases, no model or image files). Three.js r128.
    Without the flag this file is never downloaded and the office is the pixel one. */
@@ -318,8 +318,84 @@
       p.needsUpdate = true;
     }
 
+    /* ---------------- the rest of the office: same layout, better surfaces ---------------- */
+    function hex(c) { return '#' + ('00000' + c.toString(16)).slice(-6); }
+    function tiled(c) { var t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+    function floorTex(kind, base) {   /* one copy covers 2 x 2 m */
+      return tiled(draw(512, 512, function (g, w, h) {
+        g.fillStyle = base; g.fillRect(0, 0, w, h);
+        if (kind === 'wood') { for (var r = 0; r < 10; r++) { var y = r * h / 10; g.fillStyle = 'rgba(' + (rnd() < .5 ? '0,0,0,' : '255,255,255,') + rnd() * .1 + ')'; g.fillRect(0, y, w, h / 10); for (var i = 0; i < 14; i++) { g.fillStyle = 'rgba(30,14,4,' + rnd() * .18 + ')'; g.fillRect(0, y + rnd() * h / 10, w, 1); } g.fillStyle = 'rgba(15,8,2,.45)'; g.fillRect(0, y, w, 2); g.fillRect((r * 197) % w, y, 2, h / 10); } }
+        else if (kind === 'tile') { grain(g, w, h, 2500, 3, .05); g.fillStyle = 'rgba(0,0,0,.2)'; for (var q = 0; q < w; q += 128) { g.fillRect(q, 0, 2, h); g.fillRect(0, q, w, 2); } }
+        else if (kind === 'checker') { for (var a = 0; a < 4; a++) for (var b = 0; b < 4; b++) if ((a + b) % 2) { g.fillStyle = '#b4614c'; g.fillRect(a * 128, b * 128, 128, 128); } grain(g, w, h, 2500, 3, .05); }
+        else if (kind === 'plate') { grain(g, w, h, 1800, 2, .06); g.fillStyle = 'rgba(255,255,255,.09)'; for (var m = 0; m < w; m += 256) { g.fillRect(m, 0, 2, h); g.fillRect(0, m, w, 2); } }
+        else { grain(g, w, h, 30000, 2, .09); if (kind === 'rubber') for (var d = 0; d < 260; d++) { g.fillStyle = ['#e0503c', '#5fb6ff', '#ffd36b'][d % 3]; g.fillRect(rnd() * w, rnd() * h, 3, 3); } }
+      }));
+    }
+    function wallTex(base, style) {   /* one copy is 1 m wide and the full 3 m high (170 px per metre) */
+      return tiled(draw(256, 512, function (g, w, h) {
+        g.fillStyle = base; g.fillRect(0, 0, w, h); grain(g, w, h, 2600, 2, .035);
+        var i;
+        if (style === 'navy') { g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(0, 0, 3, h); g.fillStyle = '#58b4ff'; g.fillRect(0, h - 290, w, 4); }
+        if (style === 'concrete') { for (i = 0; i < 26; i++) blot(g, rnd() * w, rnd() * h, 14 + rnd() * 46, 'rgba(0,0,0,.14)'); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, h / 2, w, 2); }
+        if (style === 'wood') { g.fillStyle = '#6e4a30'; g.fillRect(0, h - 170, w, 170); for (i = 0; i < w; i += 64) { g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(i, h - 170, 3, 170); } g.fillStyle = '#8a603e'; g.fillRect(0, h - 176, w, 10); }
+        if (style === 'tile') { g.fillStyle = '#e6ece8'; g.fillRect(0, h - 260, w, 260); g.fillStyle = 'rgba(0,0,0,.14)'; for (i = h - 260; i < h; i += 34) g.fillRect(0, i, w, 2); for (i = 0; i < w; i += 64) g.fillRect(i, h - 260, 2, 260); }
+        if (style === 'dado') { g.fillStyle = 'rgba(0,0,0,.07)'; g.fillRect(0, h - 160, w, 160); g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, h - 164, w, 6); }
+        if (style === 'gym') { g.fillStyle = '#e8772e'; g.fillRect(0, h - 250, w, 24); g.fillStyle = '#2c2c30'; g.fillRect(0, h - 220, w, 7); }
+        var top = g.createLinearGradient(0, 0, 0, 110); top.addColorStop(0, 'rgba(10,8,14,.34)'); top.addColorStop(1, 'rgba(10,8,14,0)'); g.fillStyle = top; g.fillRect(0, 0, w, 110);
+        var low = g.createLinearGradient(0, h - 90, 0, h); low.addColorStop(0, 'rgba(10,8,14,0)'); low.addColorStop(1, 'rgba(10,8,14,.22)'); g.fillStyle = low; g.fillRect(0, h - 90, w, 90);
+        g.fillStyle = 'rgba(245,242,236,.75)'; g.fillRect(0, h - 16, w, 16); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, h - 18, w, 2);
+      }));
+    }
+    function ceilTex(base) { return tiled(draw(256, 256, function (g, w, h) { g.fillStyle = base; g.fillRect(0, 0, w, h); grain(g, w, h, 2200, 2, .05); g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 0, w, 2); g.fillRect(0, 0, 2, h); })); }
+    function textures(TX) {
+      [['carpet', 'carpet', '#2c525a'], ['wood', 'wood', '#9a6a44'], ['checker', 'checker', '#e4dac6'], ['tileW', 'tile', '#d9dde0'], ['metal', 'plate', '#353b46'], ['navyFloor', 'plate', '#232c48'],
+        ['woodDark', 'wood', '#4e3a2e'], ['woodGold', 'wood', '#b98a52'], ['carpetDark', 'carpet', '#2a2832'], ['carpetBlue', 'carpet', '#5683b4'], ['rubber', 'rubber', '#2a2c31']].forEach(function (f) { TX[f[0]] = floorTex(f[1], f[2]); });
+      [['wHall', '#cdc4b2', 'dado'], ['wKitchen', '#b4cfbd', 'tile'], ['wNavy', '#27355a', 'navy'], ['wConcrete', '#4a4f58', 'concrete'], ['wGrey', '#c3c7cb', 'dado'], ['wWarm', '#cdbd93', 'wood'],
+        ['wDark', '#2d2b37', ''], ['wOrange', '#e0b47e', 'dado'], ['wPink', '#e8d0d0', 'dado'], ['wSky', '#b9d3ea', ''], ['wGym', '#dbdbd7', 'gym'], ['wLab', '#d8dddf', 'tile']].forEach(function (f) { TX[f[0]] = wallTex(f[1], f[2]); });
+      TX.ceil = ceilTex('#c9c6be'); TX.ceilDark = ceilTex('#30343d');
+      TX.light = tiled(draw(128, 128, function (g) { g.fillStyle = '#c9c6be'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#6f7278'; g.fillRect(14, 36, 100, 56); g.fillStyle = '#fff6e0'; g.fillRect(19, 41, 90, 46); }));
+    }
+    var grains = {}, col = new THREE.Color(), hsl = {};
+    function grainFor(color) {   /* a faint surface for plain-coloured furniture: wood grain for browns, fine speckle for the rest */
+      col.set(color); col.getHSL(hsl);
+      var kind = hsl.h > .02 && hsl.h < .12 && hsl.s > .25 && hsl.l < .48 ? 'wood' : 'paint';
+      if (!grains[kind]) grains[kind] = tiled(draw(256, 256, function (g, w, h) {
+        g.fillStyle = kind === 'wood' ? '#e9e4de' : '#f4f4f4'; g.fillRect(0, 0, w, h);
+        if (kind === 'wood') for (var i = 0; i < 90; i++) { g.fillStyle = 'rgba(' + (rnd() < .6 ? '60,30,10,' : '255,255,255,') + rnd() * .3 + ')'; g.fillRect(0, rnd() * h, w, .5 + rnd() * 2.5); }
+        else grain(g, w, h, 3200, 2, .07);
+      }));
+      return grains[kind];
+    }
+    function doorTex(locked, label, sub) {
+      return tex(draw(256, 512, function (g, w, h) {
+        g.drawImage(upright(woodCanvas(locked ? [112, 78, 54] : [138, 96, 62], 5)), 0, 0, w, h);
+        g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 4; g.strokeRect(28, 196, 200, 124); g.strokeRect(28, 340, 200, 144);
+        g.fillStyle = '#1d1b24'; g.fillRect(28, 36, 200, 130); g.fillStyle = '#f2ecdc'; g.fillRect(36, 44, 184, 114);
+        g.fillStyle = '#1d1b24'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = '700 38px system-ui, sans-serif'; g.fillText(label.toUpperCase(), 128, 84, 172);
+        g.font = '24px system-ui, sans-serif'; g.fillText(sub, 128, 128, 172);
+        var m = g.createLinearGradient(0, 270, 0, 306); m.addColorStop(0, '#f1dfa0'); m.addColorStop(1, '#8c7328'); g.fillStyle = m; g.fillRect(196, 282, 34, 14); g.beginPath(); g.arc(200, 289, 15, 0, 7); g.fill();
+        g.fillStyle = locked ? '#e0503c' : '#4fd08a'; g.beginPath(); g.arc(208, 184, 8, 0, 7); g.fill();
+      }));
+    }
+    function flats(list, map, o, y) {   /* many floor decals in one mesh; each is 4 corners [x, z] */
+      var p = [], u = [], uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+      list.forEach(function (q) { [0, 1, 2, 0, 2, 3].forEach(function (i) { p.push(q[i][0], y, q[i][1]); u.push(uv[i][0], uv[i][1]); }); });
+      var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2));
+      o.map = map; o.transparent = true; o.depthWrite = false; o.side = THREE.DoubleSide; o.polygonOffset = true; o.polygonOffsetFactor = -1; o.polygonOffsetUnits = -1;
+      var m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial(o)); m.renderOrder = 1; scene.add(m);
+    }
+    function floorLight(shadows, pools) {   /* darker where floor meets wall, a soft pool under each ceiling lamp */
+      flats(shadows, tex(shadeC), { opacity: .5 }, .003);
+      flats(pools, tex(draw(128, 128, function (g) { blot(g, 64, 64, 64, 'rgba(255,238,208,1)'); })), { opacity: .13, blending: THREE.AdditiveBlending }, .004);
+    }
+    function finish(from) {   /* after every room is built: contact shadows under furniture, smoother balls */
+      ctx.solids.slice(from).forEach(function (s) { var w = s.x1 - s.x0, d = s.z1 - s.z0; blob((s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2, w * 1.5 + .2, d * 1.5 + .2, .6); });
+      scene.traverse(function (m) { var geo = m.geometry, q = geo && geo.parameters; if (q && geo.type === 'SphereGeometry' && q.widthSegments < 12) m.geometry = new THREE.SphereGeometry(q.radius, 24, 16); });
+    }
+
     /* ---------------- picture quality, sway, blur, frame counter ---------------- */
-    var rt, post, postScene, postCam, blurK = 0, shadowDone = false, last = 0, swayT = 0, px = null, pz = null, still = 0;
+    var lobbySolids = 0, rt, post, postScene, postCam, blurK = 0, shadowDone = false, last = 0, swayT = 0, px = null, pz = null, still = 0;
     var fpsEl = null, fpsN = 0, fpsT = 0;
     if (/[?&]fps=1(&|$)/.test(location.search)) {
       fpsEl = document.createElement('p'); fpsEl.className = 'mono';
@@ -364,8 +440,9 @@
       var me = ctx.me;
       /* how much of the lobby light applies where you stand (the rest of the office keeps its own) */
       var k = Math.max(0, Math.min(1, (me.z - 49) / 3));
-      ctx.hemi.intensity = .95 - .5 * k; ctx.amb.intensity = .35 - .23 * k; ctx.key.intensity = .35 - .28 * k;
-      scene.fog.near = 5 + 20 * k; scene.fog.far = 24 + 40 * k;
+      ctx.hemi.intensity = .8 - .35 * k; ctx.amb.intensity = .24 - .12 * k; ctx.key.intensity = .42 - .35 * k;
+      spot.intensity = 1.25 * k; fill.intensity = .34 * k;   /* lobby lamps must not shine through the walls */
+      scene.fog.near = 9 + 16 * k; scene.fog.far = 34 + 30 * k;
       /* glass door */
       var near = Math.hypot(me.x - 10.5, me.z - Z0) < 2.3 || me.z < Z0;
       glassDoors.forEach(function (d) { d.k += ((near ? 1 : 0) - d.k) * (ctx.calm() ? 1 : Math.min(1, dt * 6)); d.g.position.x = d.home + d.s * 1.42 * d.k; });
@@ -398,10 +475,13 @@
       blobC = draw(128, 128, function (g) { blot(g, 64, 64, 64, 'rgba(15,8,4,.9)'); });
       shell(); windowSet(); hallDoor(); desk(); sofa(); plant(4.55, 51.55, 1.15); plant(15.9, 51.55, 1.15); plant(16.4, 56.4, .95); plant(4.5, 56.4, .9);
       exitDoor(); wallThings(); rug(); lights(); dustMotes();
+      lobbySolids = ctx.solids.length;
     }
 
     return {
       build: build, render: render, resize: resize,
+      textures: textures, grainFor: grainFor, doorTex: doorTex, rbox: rbox, plant: plant, floorLight: floorLight, finish: finish,
+      lobbySolids: function () { return lobbySolids; },
       spawn: { x: 10.5, z: 55.2, yaw: phone ? 1.2 : 1.35 }
     };
   };
