@@ -605,8 +605,8 @@
     if (window.Office3D) { go(); return; }
     if (btn.disabled) return; btn.disabled = true; lbl.textContent = 'Loading…';
     (window.THREE ? Promise.resolve() : loadJS('assets/brain/three.min.js'))
-      .then(function () { if (/[?&]office=real(&|$)/.test(location.search)) return loadJS('office-real.js?v=202612290900'); })
-      .then(function () { return loadJS('office3d.js?v=202612290900'); })
+      .then(function () { if (!/[?&]office=pixel(&|$)/.test(location.search)) return loadJS('office-real.js?v=202612300100').catch(function () {}); })   /* without it you still get the pixel office */
+      .then(function () { return loadJS('office3d.js?v=202612300100'); })
       .then(function () { btn.disabled = false; lbl.textContent = 'Enter the office'; go(); })
       .catch(function () { btn.disabled = false; lbl.textContent = 'Couldn’t load, try again'; });
   }

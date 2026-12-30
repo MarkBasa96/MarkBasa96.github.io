@@ -1,7 +1,7 @@
-/* Realistic look for the first-person office, only with ?office=real (app.js loads this file then).
+/* Realistic look for the first-person office, the default (app.js loads this file unless the address has ?office=pixel).
    office3d.js calls the hooks returned here: build the lobby, light it, render. The team stay pixel sprites.
    Everything is drawn in code (textures on canvases, no model or image files). Three.js r128.
-   Without the flag this file is never downloaded and the office is the pixel one. */
+   With ?office=pixel this file is never downloaded and the office is the retro pixel one. */
 (function () {
   'use strict';
   window.OfficeReal = function (ctx) {

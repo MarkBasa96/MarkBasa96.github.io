@@ -9,8 +9,8 @@
 (function () {
   'use strict';
   var THREE = window.THREE; if (!THREE) return;
-  var REAL = null;   /* the realistic lobby pilot (office-real.js), only with ?office=real */
-  var wantReal = !!window.OfficeReal && /[?&]office=real(&|$)/.test(location.search);
+  var REAL = null;   /* the realistic look (office-real.js); ?office=pixel keeps the old retro one */
+  var wantReal = !!window.OfficeReal && !/[?&]office=pixel(&|$)/.test(location.search);
   var root = document.documentElement;
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var touchMQ = window.matchMedia('(pointer: coarse)');
